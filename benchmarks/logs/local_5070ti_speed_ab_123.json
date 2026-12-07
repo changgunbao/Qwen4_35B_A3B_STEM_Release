@@ -1,0 +1,79 @@
+[
+  {
+    "label": "base_3584_t16",
+    "moe_mib": 3584,
+    "threads": 16,
+    "mask": null,
+    "ctx": 20480,
+    "vram_mib": 10959,
+    "tokens": 1536,
+    "wall_s": 24.88,
+    "decode_tps": 65.49
+  },
+  {
+    "label": "moe_4096_t16",
+    "moe_mib": 4096,
+    "threads": 16,
+    "mask": null,
+    "ctx": 20480,
+    "vram_mib": 11411,
+    "tokens": 1536,
+    "wall_s": 24.18,
+    "decode_tps": 67.34
+  },
+  {
+    "label": "moe_4480_t16",
+    "moe_mib": 4480,
+    "threads": 16,
+    "mask": null,
+    "ctx": 20480,
+    "vram_mib": 11587,
+    "tokens": 1536,
+    "wall_s": 24.08,
+    "decode_tps": 67.79
+  },
+  {
+    "label": "moe_4608_c16k_t16",
+    "moe_mib": 4608,
+    "threads": 16,
+    "mask": null,
+    "ctx": 16384,
+    "vram_mib": 11545,
+    "tokens": 1536,
+    "wall_s": 23.76,
+    "decode_tps": 68.72
+  },
+  {
+    "label": "threads_t12_4096",
+    "moe_mib": 4096,
+    "threads": 12,
+    "mask": null,
+    "ctx": 20480,
+    "vram_mib": 10920,
+    "tokens": 1536,
+    "wall_s": 21.82,
+    "decode_tps": 74.96
+  },
+  {
+    "label": "threads_t8_4096",
+    "moe_mib": 4096,
+    "threads": 8,
+    "mask": null,
+    "ctx": 20480,
+    "vram_mib": 10920,
+    "tokens": 1536,
+    "wall_s": 21.16,
+    "decode_tps": 77.32
+  },
+  {
+    "label": "ccd0_vcache_t8_4096",
+    "moe_mib": 4096,
+    "threads": 8,
+    "mask": "0x00005555",
+    "ctx": 20480,
+    "vram_mib": 11002,
+    "tokens": 1536,
+    "wall_s": 20.96,
+    "decode_tps": 78.19
+  }
+]

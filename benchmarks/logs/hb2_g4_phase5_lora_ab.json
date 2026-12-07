@@ -1,0 +1,155 @@
+[
+  {
+    "scale": 0.0,
+    "passed": 1,
+    "total": 7,
+    "total_tokens": 47316,
+    "total_wall_s": 605.5,
+    "per_prob": [
+      {
+        "id": "HB2_02",
+        "pass": false,
+        "tokens": 8426,
+        "wall_s": 98.9
+      },
+      {
+        "id": "HB2_04",
+        "pass": false,
+        "tokens": 9478,
+        "wall_s": 124.9
+      },
+      {
+        "id": "HB2_05",
+        "pass": true,
+        "tokens": 9317,
+        "wall_s": 102.3
+      },
+      {
+        "id": "HB2_11",
+        "pass": false,
+        "tokens": 9581,
+        "wall_s": 132.5
+      },
+      {
+        "id": "HB2_13",
+        "pass": false,
+        "tokens": 6380,
+        "wall_s": 99.2
+      },
+      {
+        "id": "HB2_14",
+        "pass": false,
+        "tokens": 1806,
+        "wall_s": 22.8
+      },
+      {
+        "id": "HB2_15",
+        "pass": false,
+        "tokens": 2328,
+        "wall_s": 24.9
+      }
+    ]
+  },
+  {
+    "scale": 0.5,
+    "passed": 3,
+    "total": 7,
+    "total_tokens": 46223,
+    "total_wall_s": 384.3,
+    "per_prob": [
+      {
+        "id": "HB2_02",
+        "pass": false,
+        "tokens": 8367,
+        "wall_s": 59.7
+      },
+      {
+        "id": "HB2_04",
+        "pass": true,
+        "tokens": 8324,
+        "wall_s": 68.1
+      },
+      {
+        "id": "HB2_05",
+        "pass": true,
+        "tokens": 9287,
+        "wall_s": 69.6
+      },
+      {
+        "id": "HB2_11",
+        "pass": true,
+        "tokens": 9439,
+        "wall_s": 81.3
+      },
+      {
+        "id": "HB2_13",
+        "pass": false,
+        "tokens": 7733,
+        "wall_s": 81.4
+      },
+      {
+        "id": "HB2_14",
+        "pass": false,
+        "tokens": 1246,
+        "wall_s": 10.2
+      },
+      {
+        "id": "HB2_15",
+        "pass": false,
+        "tokens": 1827,
+        "wall_s": 14.0
+      }
+    ]
+  },
+  {
+    "scale": 1.0,
+    "passed": 3,
+    "total": 7,
+    "total_tokens": 41700,
+    "total_wall_s": 295.8,
+    "per_prob": [
+      {
+        "id": "HB2_02",
+        "pass": false,
+        "tokens": 8200,
+        "wall_s": 68.6
+      },
+      {
+        "id": "HB2_04",
+        "pass": true,
+        "tokens": 5296,
+        "wall_s": 30.8
+      },
+      {
+        "id": "HB2_05",
+        "pass": true,
+        "tokens": 6217,
+        "wall_s": 38.3
+      },
+      {
+        "id": "HB2_11",
+        "pass": true,
+        "tokens": 9287,
+        "wall_s": 60.7
+      },
+      {
+        "id": "HB2_13",
+        "pass": false,
+        "tokens": 8218,
+        "wall_s": 69.7
+      },
+      {
+        "id": "HB2_14",
+        "pass": false,
+        "tokens": 1540,
+        "wall_s": 10.6
+      },
+      {
+        "id": "HB2_15",
+        "pass": false,
+        "tokens": 2942,
+        "wall_s": 17.1
+      }
+    ]
+  }
+]

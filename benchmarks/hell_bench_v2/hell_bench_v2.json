@@ -1,0 +1,240 @@
+[
+  {
+    "id": "HB2_01",
+    "track": "Math",
+    "title": "格点窄带计数",
+    "prompt": "令 N=10²⁴+731，a=793700000000000019，m=10¹⁸+3。对 0≤i<N，计数使得存在整数 j 满足 0≤ai+521−mj<317 的 i。返回 count。 仅输出 JSON 对象，键为 count。整数写 JSON 整数，有理数按最简分数写字符串（分母为 1 时只写整数部分），小数允许绝对误差 1e-7。",
+    "image": null,
+    "gold": {
+      "answer": {
+        "count": 317000000
+      },
+      "atol": 1e-07
+    },
+    "judge_harness": null,
+    "verification_note": "euclid_floor 与 period_residues 已逐项核对。"
+  },
+  {
+    "id": "HB2_02",
+    "track": "Math",
+    "title": "有标号环上的奇偶筛",
+    "prompt": "N=10²⁴+731 个有标号顶点排成环。选奇数个顶点，任何两个所选顶点的环上最短边距均至少为 3。求方案数模 1000000007，旋转后的不同子集分别计数。 仅输出 JSON 对象，键为 count。整数写 JSON 整数，有理数按最简分数写字符串（分母为 1 时只写整数部分），小数允许绝对误差 1e-7。",
+    "image": null,
+    "gold": {
+      "answer": {
+        "count": 732028137
+      },
+      "atol": 1e-07
+    },
+    "judge_harness": null,
+    "verification_note": "cycle_trace 与 cyclic_polynomial 已逐项核对。"
+  },
+  {
+    "id": "HB2_03",
+    "track": "Math",
+    "title": "双权重集齐时间",
+    "prompt": "袋中有 48 类权重 1 和 36 类权重 2 的票。每次独立按各类权重占总权重的比例抽一张，放回。求从空集开始直到每类至少出现一次的抽数期望，返回精确有理数。 仅输出 JSON 对象，键为 expectation。整数写 JSON 整数，有理数按最简分数写字符串（分母为 1 时只写整数部分），小数允许绝对误差 1e-7。",
+    "image": null,
+    "gold": {
+      "answer": {
+        "expectation": "4275640225718792205934318840403437842363631996865263/7965733769385237162612591985469002948305221121480"
+      },
+      "atol": 1e-07
+    },
+    "judge_harness": null,
+    "verification_note": "coupon_dp 与 coupon_inclusion 已逐项核对。"
+  },
+  {
+    "id": "HB2_04",
+    "track": "Perf",
+    "title": "跨周期的有符号区间",
+    "prompt": "cyclic(a,starts,widths)：把非空整数列表 a 双向无限周期延拓。每对 (s,w) 返回从 s 起连续 w 项的精确和，w=0 返回 0。按查询顺序输出。n≤65537，查询≤36000，|aᵢ|≤10⁶，|s|,w≤10¹⁵，w 非负。 提交只含 Python 源码的 submission.py，定义所列函数，返回一维整数序列。每个用例从函数调用到结果转为列表限 1.50 秒，导入和生成输入不计。仅允许标准库和 NumPy；禁止 scipy、cv2、numba、外部进程及文件或网络访问。",
+    "image": null,
+    "gold": {
+      "reference": "def cyclic(a, starts, widths):\n    from itertools import accumulate\n    p=[0,*accumulate(a+a)]\n    n=len(a)\n    out=[]\n    for s,w in zip(starts,widths):\n        q,r=divmod(w,n)\n        i=s%n\n        out.append(q*p[n]+p[i+r]-p[i])\n    return out\n",
+      "baseline": "def cyclic(a,starts,widths):\n    return [sum(a[(s+i)%len(a)] for i in range(w)) for s,w in zip(starts,widths)]\n"
+    },
+    "judge_harness": "import sys, time, random, importlib.util, multiprocessing as mp\nfrom numbers import Integral\nrng=random.Random(62419)\ndef cyclic_cases():\n    for n in [1,2,7,15]:\n        v=[rng.randrange(-9,10) for _ in range(n)]\n        s=[rng.randrange(-40,41) for _ in range(100)]\n        w=[rng.randrange(61) for _ in s]\n        yield (v,s,w),[sum(v[(t+j)%n] for j in range(k)) for t,k in zip(s,w)]\n    a=[rng.randrange(-10**6,10**6) for _ in range(65537)]\n    starts=[rng.randrange(-10**15,10**15) for _ in range(36000)]\n    widths=[rng.randrange(10**12,10**15) for _ in starts]\n    # F(t) 是整数轴上的有向前缀；负坐标同样适用。\n    p=[0]\n    for x in a:p.append(p[-1]+x)\n    def F(t):\n        q,r=divmod(t,len(a))\n        return q*p[-1]+p[r]\n    yield ([3,-7],[-1,0,4],[0,1,7]),[0,3,-9]\n    yield (a,starts,widths),[F(s+w)-F(s) for s,w in zip(starts,widths)]\n\ndef worker(path,conn):\n    try:\n        spec=importlib.util.spec_from_file_location('submission',path)\n        m=importlib.util.module_from_spec(spec)\n        spec.loader.exec_module(m)\n        for args,expected in cyclic_cases():\n            conn.send('READY')\n            start=time.perf_counter()\n            actual=list(m.cyclic(*args))\n            elapsed=time.perf_counter()-start\n            if elapsed>1.50:raise TimeoutError('TIME_LIMIT')\n            if len(actual)!=len(expected) or any(not isinstance(a,Integral) or isinstance(a,bool) or int(a)!=b for a,b in zip(actual,expected)):raise ValueError('WRONG_ANSWER')\n            conn.send(('OK',elapsed))\n        conn.send('DONE')\n    except BaseException as e:\n        conn.send(('FAIL',type(e).__name__,str(e)))\nif __name__=='__main__':\n    rx,tx=mp.Pipe(False)\n    p=mp.Process(target=worker,args=(sys.argv[1],tx))\n    p.start()\n    try:\n        peak=0\n        while True:\n            if not rx.poll(30):raise RuntimeError('setup timeout')\n            msg=rx.recv()\n            if msg=='DONE':break\n            if msg!='READY':raise RuntimeError(msg)\n            if not rx.poll(2.5):raise TimeoutError('TIME_LIMIT')\n            msg=rx.recv()\n            if msg[0]!='OK':raise RuntimeError(msg)\n            peak=max(peak,msg[1])\n        print('max_call_s',round(peak,6))\n        print('JUDGE_PASS')\n    finally:\n        p.terminate()\n        p.join()\n",
+    "verification_note": "独立 oracle 对照通过；朴素实现超出限时。"
+  },
+  {
+    "id": "HB2_05",
+    "track": "Perf",
+    "title": "大偏置滑窗离差",
+    "prompt": "scatter(x,k)：对每个长 k 的连续窗口按左端递增输出所有无序位置对的差平方和。x 是整数列表，|xᵢ−2⁵⁵|≤1000，1≤k≤min(1023,n)，n≤160000。要求逐项整数精确。 提交只含 Python 源码的 submission.py，定义所列函数，返回一维整数序列。每个用例从函数调用到结果转为列表限 1.50 秒，导入和生成输入不计。仅允许标准库和 NumPy；禁止 scipy、cv2、numba、外部进程及文件或网络访问。",
+    "image": null,
+    "gold": {
+      "reference": "def scatter(x,k):\n    import numpy as np\n    a=np.asarray(x,dtype=np.int64)-int(x[0])\n    def windows(v):\n        p=np.empty(len(v)+1,dtype=np.int64)\n        p[0]=0\n        np.cumsum(v,out=p[1:])\n        return p[k:]-p[:-k]\n    return k*windows(a*a)-windows(a)**2\n",
+      "baseline": "def scatter(x,k):\n    return [k*sum(z*z for z in x[i:i+k])-sum(x[i:i+k])**2 for i in range(len(x)-k+1)]\n"
+    },
+    "judge_harness": "import sys, time, random, importlib.util, multiprocessing as mp\nfrom numbers import Integral\nrng=random.Random(62419)\ndef scatter_cases():\n    for k in [1,5,12]:\n        x=[(1<<55)+(i%4) for i in range(12)]\n        yield (x,k),[sum((x[i+a]-x[i+b])**2 for a in range(k) for b in range(a)) for i in range(13-k)]\n    for n,k in [(1,1),(11,11),(43,2),(160000,1023)]:\n        x=[(1<<55)+rng.randint(-1000,1000) for _ in range(n)]\n        center=1<<55\n        y=[v-center for v in x]\n        s=sum(y[:k]);ss=sum(v*v for v in y[:k])\n        out=[k*ss-s*s]\n        for old,new in zip(y,y[k:]):\n            s+=new-old;ss+=(new-old)*(new+old)\n            out.append(k*ss-s*s)\n        yield (x,k),out\n\ndef worker(path,conn):\n    try:\n        spec=importlib.util.spec_from_file_location('submission',path)\n        m=importlib.util.module_from_spec(spec)\n        spec.loader.exec_module(m)\n        for args,expected in scatter_cases():\n            conn.send('READY')\n            start=time.perf_counter()\n            actual=list(m.scatter(*args))\n            elapsed=time.perf_counter()-start\n            if elapsed>1.50:raise TimeoutError('TIME_LIMIT')\n            if len(actual)!=len(expected) or any(not isinstance(a,Integral) or isinstance(a,bool) or int(a)!=b for a,b in zip(actual,expected)):raise ValueError('WRONG_ANSWER')\n            conn.send(('OK',elapsed))\n        conn.send('DONE')\n    except BaseException as e:\n        conn.send(('FAIL',type(e).__name__,str(e)))\nif __name__=='__main__':\n    rx,tx=mp.Pipe(False)\n    p=mp.Process(target=worker,args=(sys.argv[1],tx))\n    p.start()\n    try:\n        peak=0\n        while True:\n            if not rx.poll(30):raise RuntimeError('setup timeout')\n            msg=rx.recv()\n            if msg=='DONE':break\n            if msg!='READY':raise RuntimeError(msg)\n            if not rx.poll(2.5):raise TimeoutError('TIME_LIMIT')\n            msg=rx.recv()\n            if msg[0]!='OK':raise RuntimeError(msg)\n            peak=max(peak,msg[1])\n        print('max_call_s',round(peak,6))\n        print('JUDGE_PASS')\n    finally:\n        p.terminate()\n        p.join()\n",
+    "verification_note": "独立 oracle 对照通过；朴素实现超出限时。"
+  },
+  {
+    "id": "HB2_06",
+    "track": "Perf",
+    "title": "抛物线族的整数下包络",
+    "prompt": "envelope(f)：对 i=0,…,n−1 输出 minⱼ(f[j]+(i−j)²)，j 遍历全部有效下标。1≤n≤85000，f 为 Python 整数列表，|f[j]|≤10²⁴。 提交只含 Python 源码的 submission.py，定义所列函数，返回一维整数序列。每个用例从函数调用到结果转为列表限 1.50 秒，导入和生成输入不计。仅允许标准库和 NumPy；禁止 scipy、cv2、numba、外部进程及文件或网络访问。",
+    "image": null,
+    "gold": {
+      "reference": "def envelope(f):\n    from collections import deque\n    hull=deque()\n    for j,v in enumerate(f):\n        h=v+j*j\n        while hull:\n            i,g,left=hull[-1]\n            first=-((g-h)//(2*(j-i)))\n            if left is None or first>left:break\n            hull.pop()\n        hull.append((j,h,first if hull else None))\n    out=[]\n    for i in range(len(f)):\n        while len(hull)>1 and hull[1][2]<=i:hull.popleft()\n        j,h,_=hull[0]\n        out.append(h+i*i-2*j*i)\n    return out\n",
+      "baseline": "def envelope(f):\n    return [min(v+(i-j)**2 for j,v in enumerate(f)) for i in range(len(f))]\n"
+    },
+    "judge_harness": "import sys, time, random, importlib.util, multiprocessing as mp\nfrom numbers import Integral\nrng=random.Random(62419)\ndef envelope_cases():\n    for a in [[0]*41,[0]+[10**24]*37+[0],[-10**24,10**24,-10**24]]:\n        yield (a,),[min(v+(i-j)**2 for j,v in enumerate(a)) for i in range(len(a))]\n    for n in [1,2,31,85000]:\n        base=10**21\n        a=[base+rng.randrange(-400,401) for _ in range(n)]\n        # 自身的代价至多 base+400，距离 29 以外不可能最优。\n        out=[min(a[j]+(i-j)**2 for j in range(max(0,i-28),min(n,i+29))) for i in range(n)]\n        yield (a,),out\n    a=[10**24]*400+[0]\n    yield (a,),[(400-i)**2 for i in range(401)]\n\ndef worker(path,conn):\n    try:\n        spec=importlib.util.spec_from_file_location('submission',path)\n        m=importlib.util.module_from_spec(spec)\n        spec.loader.exec_module(m)\n        for args,expected in envelope_cases():\n            conn.send('READY')\n            start=time.perf_counter()\n            actual=list(m.envelope(*args))\n            elapsed=time.perf_counter()-start\n            if elapsed>1.50:raise TimeoutError('TIME_LIMIT')\n            if len(actual)!=len(expected) or any(not isinstance(a,Integral) or isinstance(a,bool) or int(a)!=b for a,b in zip(actual,expected)):raise ValueError('WRONG_ANSWER')\n            conn.send(('OK',elapsed))\n        conn.send('DONE')\n    except BaseException as e:\n        conn.send(('FAIL',type(e).__name__,str(e)))\nif __name__=='__main__':\n    rx,tx=mp.Pipe(False)\n    p=mp.Process(target=worker,args=(sys.argv[1],tx))\n    p.start()\n    try:\n        peak=0\n        while True:\n            if not rx.poll(30):raise RuntimeError('setup timeout')\n            msg=rx.recv()\n            if msg=='DONE':break\n            if msg!='READY':raise RuntimeError(msg)\n            if not rx.poll(2.5):raise TimeoutError('TIME_LIMIT')\n            msg=rx.recv()\n            if msg[0]!='OK':raise RuntimeError(msg)\n            peak=max(peak,msg[1])\n        print('max_call_s',round(peak,6))\n        print('JUDGE_PASS')\n    finally:\n        p.terminate()\n        p.join()\n",
+    "verification_note": "独立 oracle 对照通过；朴素实现超出限时。"
+  },
+  {
+    "id": "HB2_07",
+    "track": "Vision",
+    "title": "受控桥路的符号功率",
+    "prompt": "见图。以 G 为零电位，求节点 B 电压（V）、从 A 到 C 的电阻电流（A）、受控源吸收功率（W，供电为负）。另把标示控制电压的系数替换为任意实数跨导 g（保持电压次序与电流方向），求使节点导纳矩阵奇异的 g，单位 S。输出小数。 仅输出 JSON 对象，键为 VB, IAC, Pdep, gcrit。整数写 JSON 整数，有理数按最简分数写字符串（分母为 1 时只写整数部分），小数允许绝对误差 1e-7。",
+    "image": "images/HB2_07.png",
+    "gold": {
+      "answer": {
+        "VB": 4.000095520106981,
+        "IAC": 1.2230394498041846,
+        "Pdep": 2.446137312037913,
+        "gcrit": -4.565412186379927
+      },
+      "atol": 1e-07
+    },
+    "judge_harness": null,
+    "verification_note": "nodal_bridge 与 branch_bridge 已逐项核对。"
+  },
+  {
+    "id": "HB2_08",
+    "track": "Vision",
+    "title": "双驱动弹簧网络",
+    "prompt": "图为一维标量弹簧的连接示意，各元件能量 k(u_j−u_i)²/2，连线斜率没有物理意义。求 U、D 位移（mm），UD 定向内力 k(u_D−u_U) 和维持 R 位移所需外力（kN），取右向为正。另求保持图示荷载和边界位移不变时，R 外力对 UD 刚度的导数 dFRdk（在图示刚度取值，单位 mm）。输出小数。 仅输出 JSON 对象，键为 uU, uD, FUD, FR, dFRdk。整数写 JSON 整数，有理数按最简分数写字符串（分母为 1 时只写整数部分），小数允许绝对误差 1e-7。",
+    "image": "images/HB2_08.png",
+    "gold": {
+      "answer": {
+        "uU": 0.3357941834451902,
+        "uD": 0.33982102908277406,
+        "FUD": 0.04429530201342263,
+        "FR": 5.744071588366889,
+        "dFRdk": 0.0008378000990946319
+      },
+      "atol": 1e-07
+    },
+    "judge_harness": null,
+    "verification_note": "spring_stiffness 与 spring_forces 已逐项核对。"
+  },
+  {
+    "id": "HB2_09",
+    "track": "Vision",
+    "title": "首次吸收的二阶矩",
+    "prompt": "按图中有向边概率逐步转移。求首次到达吸收态所用步数的期望、方差，以及已知最后一步从 B 出发时该步数的条件期望。输出小数。 仅输出 JSON 对象，键为 mean, variance, meanViaB。整数写 JSON 整数，有理数按最简分数写字符串（分母为 1 时只写整数部分），小数允许绝对误差 1e-7。",
+    "image": "images/HB2_09.png",
+    "gold": {
+      "answer": {
+        "mean": 7.080103359173127,
+        "variance": 26.334021059097665,
+        "meanViaB": 7.700258397932816
+      },
+      "atol": 1e-07
+    },
+    "judge_harness": null,
+    "verification_note": "markov_moments 与 markov_tail 已逐项核对。"
+  },
+  {
+    "id": "HB2_10",
+    "track": "Code",
+    "title": "可分支的区间账本",
+    "prompt": "history(n,ops)：版本 0 含 n 个零。操作 (\"A\",v,l,r,d) 从已存在版本 v 派生一个新版本，把半开区间 [l,r) 全加 d。版本编号仅按 A 出现次序从 1 递增，空区间也创建版本。(\"Q\",v,i) 读取版本 v 的位置 i，按查询顺序输出。全为合法下标，1≤n≤10⁹，操作≤30000，|d|≤10²²。 提交只含 Python 源码的 submission.py，定义所列函数，返回一维整数序列。每个用例从函数调用到结果转为列表限 1.50 秒，导入和生成输入不计。仅允许标准库和 NumPy；禁止 scipy、cv2、numba、外部进程及文件或网络访问。",
+    "image": null,
+    "gold": {
+      "reference": "def history(n,ops):\n    # 持久化差分线段树，区间加标记，点查沿路径求和。\n    roots=[None]\n    out=[]\n    def add(tree,lo,hi,l,r,d):\n        if r<=lo or hi<=l:return tree\n        v,a,b=tree or (0,None,None)\n        if l<=lo and hi<=r:return (v+d,a,b)\n        m=(lo+hi)//2\n        return v,add(a,lo,m,l,r,d),add(b,m,hi,l,r,d)\n    for op in ops:\n        kind,version,*args=op\n        tree=roots[version]\n        if kind=='A':\n            l,r,d=args\n            roots.append(add(tree,0,n,l,r,d) if l<r else tree)\n        else:\n            i,=args\n            s=lo=0\n            hi=n\n            while tree:\n                v,a,b=tree\n                s+=v\n                m=(hi+lo)//2\n                if i<m:tree,hi=a,m\n                else:tree,lo=b,m\n            out.append(s)\n    return out\n",
+      "baseline": "def history(n,ops):\n    versions=[None];out=[]\n    for kind,v,*args in ops:\n        a=versions[v]\n        if kind=='A':\n            versions.append((v,*args))\n        else:\n            i,=args\n            s=0\n            while a:\n                v,l,r,d=a\n                if l<=i<r:s+=d\n                a=versions[v]\n            out.append(s)\n    return out\n"
+    },
+    "judge_harness": "import sys, time, random, importlib.util, multiprocessing as mp\nfrom numbers import Integral\nrng=random.Random(62419)\ndef history_cases():\n    for n in [1,2,3,7,17,32,51,64,75,82,93,101]:\n        versions=[[0]*n];ops=[];out=[]\n        for _ in range(350):\n            v=rng.randrange(len(versions))\n            if rng.randrange(3):\n                l,r=sorted(rng.choices(range(n+1),k=2))\n                d=rng.choice([0,1,-3,10**22])\n                arr=versions[v].copy()\n                for i in range(l,r):arr[i]+=d\n                versions.append(arr);ops.append(('A',v,l,r,d))\n            else:\n                i=rng.randrange(n);ops.append(('Q',v,i));out.append(versions[v][i])\n        yield (n,ops),out\n    n=10**9;ops=[];out=[]\n    for i in range(1,7001):\n        ops.extend([('A',i-1,i,n,1),('Q',i,i),('Q',0,n-1)])\n        out.extend([i,0])\n    yield (n,ops),out\n\ndef worker(path,conn):\n    try:\n        spec=importlib.util.spec_from_file_location('submission',path)\n        m=importlib.util.module_from_spec(spec)\n        spec.loader.exec_module(m)\n        for args,expected in history_cases():\n            conn.send('READY')\n            start=time.perf_counter()\n            actual=list(m.history(*args))\n            elapsed=time.perf_counter()-start\n            if elapsed>1.50:raise TimeoutError('TIME_LIMIT')\n            if len(actual)!=len(expected) or any(not isinstance(a,Integral) or isinstance(a,bool) or int(a)!=b for a,b in zip(actual,expected)):raise ValueError('WRONG_ANSWER')\n            conn.send(('OK',elapsed))\n        conn.send('DONE')\n    except BaseException as e:\n        conn.send(('FAIL',type(e).__name__,str(e)))\nif __name__=='__main__':\n    rx,tx=mp.Pipe(False)\n    p=mp.Process(target=worker,args=(sys.argv[1],tx))\n    p.start()\n    try:\n        peak=0\n        while True:\n            if not rx.poll(30):raise RuntimeError('setup timeout')\n            msg=rx.recv()\n            if msg=='DONE':break\n            if msg!='READY':raise RuntimeError(msg)\n            if not rx.poll(2.5):raise TimeoutError('TIME_LIMIT')\n            msg=rx.recv()\n            if msg[0]!='OK':raise RuntimeError(msg)\n            peak=max(peak,msg[1])\n        print('max_call_s',round(peak,6))\n        print('JUDGE_PASS')\n    finally:\n        p.terminate()\n        p.join()\n",
+    "verification_note": "独立 oracle 对照通过；朴素实现超出限时。"
+  },
+  {
+    "id": "HB2_11",
+    "track": "Code",
+    "title": "可撤销异或约束",
+    "prompt": "parity(n,ops)：n 个未知比特，编号从 0 起。(\"+\",i,j,b) 压入 xᵢ XOR xⱼ=b；(\"-\",) 撤销最近一条仍生效的约束，保证非空；(\"?\",i,j) 在全局无解时返回 −2，有解但异或值不唯一时返回 −1，否则返回该值。按查询顺序输出。允许重边、自环、重复撤销后再添加。n≤14000，操作≤70000。 提交只含 Python 源码的 submission.py，定义所列函数，返回一维整数序列。每个用例从函数调用到结果转为列表限 1.50 秒，导入和生成输入不计。仅允许标准库和 NumPy；禁止 scipy、cv2、numba、外部进程及文件或网络访问。",
+    "image": null,
+    "gold": {
+      "reference": "def parity(n,ops):\n    # 可回滚带权并查集，bad 记录当前不相容的约束数。\n    parent=list(range(n))\n    size=[1]*n\n    bit=[0]*n\n    log=[]\n    bad=0\n    out=[]\n    def find(i):\n        p=0\n        while parent[i]!=i:\n            p^=bit[i]\n            i=parent[i]\n        return i,p\n    for cmd,*args in ops:\n        if cmd=='+':\n            i,j,b=args\n            u,x=find(i);v,y=find(j)\n            delta=x^y^b\n            if u==v:\n                bad+=delta\n                log.append((None,delta))\n            else:\n                if size[u]<size[v]:u,v=v,u\n                parent[v]=u;size[u]+=size[v];bit[v]=delta\n                log.append((v,0))\n        elif cmd=='-':\n            v,d=log.pop()\n            bad-=d\n            if v is not None:\n                size[parent[v]]-=size[v]\n                parent[v]=v;bit[v]=0\n        else:\n            i,j=args\n            u,x=find(i);v,y=find(j)\n            out.append(-2 if bad else -1 if u!=v else x^y)\n    return out\n",
+      "baseline": "def parity(n,ops):\n    edges=[];out=[]\n    for kind,*args in ops:\n        if kind=='+':edges.append(args)\n        elif kind=='-':edges.pop()\n        else:\n            g=[[] for _ in range(n)]\n            for a,b,w in edges:g[a].append((b,w));g[b].append((a,w))\n            ids={};vals={};bad=False\n            for i in range(n):\n                if i in ids:continue\n                ids[i]=i;vals[i]=0;stack=[i]\n                while stack:\n                    a=stack.pop()\n                    for b,w in g[a]:\n                        if b not in ids:\n                            ids[b]=i;vals[b]=vals[a]^w;stack.append(b)\n                        elif vals[b]!=vals[a]^w:bad=True\n            a,b=args\n            out.append(-2 if bad else -1 if ids[a]!=ids[b] else vals[a]^vals[b])\n    return out\n"
+    },
+    "judge_harness": "import sys, time, random, importlib.util, multiprocessing as mp\nfrom numbers import Integral\nrng=random.Random(62419)\ndef parity_cases():\n    ops=[('?',0,3),('+',0,1,1),('+',1,2,0),('?',0,2),('+',0,2,1),('-',),('+',0,2,0),('?',3,3),('+',3,3,1),('-',),('?',0,1),('-',),('?',0,1),('-',),('?',0,2)]\n    yield (4,ops),[-1,1,-2,-2,1,-1]\n    for n in range(1,14):\n        ops=[];edges=[];out=[]\n        for _ in range(400):\n            t=rng.randrange(5);i,j=rng.choices(range(n),k=2)\n            if t<2:\n                b=rng.randrange(2);edges.append((i,j,b));ops.append(('+',i,j,b))\n            elif t==2 and edges:edges.pop();ops.append(('-',))\n            else:\n                ops.append(('?',i,j))\n                graph=[[] for _ in range(n)]\n                for a,b,w in edges:graph[a].append((b,w));graph[b].append((a,w))\n                comp={};val={};bad=False\n                for a in range(n):\n                    if a in comp:continue\n                    stack=[a];comp[a]=a;val[a]=0\n                    while stack:\n                        v=stack.pop()\n                        for u,w in graph[v]:\n                            if u not in comp:comp[u]=a;val[u]=val[v]^w;stack.append(u)\n                            elif val[u]^val[v]!=w:bad=True\n                out.append(-2 if bad else -1 if comp[i]!=comp[j] else val[i]^val[j])\n        yield (n,ops),out\n    n=14000\n    ops=[('+',i,i+1,1) for i in range(n-1)]\n    out=[]\n    for i in range(n):\n        ops.extend([('?',i,n-1),('+',i,i,1),('?',0,0),('-',)])\n        out.extend([(i^(n-1))&1,-2])\n    yield (n,ops),out\n\ndef worker(path,conn):\n    try:\n        spec=importlib.util.spec_from_file_location('submission',path)\n        m=importlib.util.module_from_spec(spec)\n        spec.loader.exec_module(m)\n        for args,expected in parity_cases():\n            conn.send('READY')\n            start=time.perf_counter()\n            actual=list(m.parity(*args))\n            elapsed=time.perf_counter()-start\n            if elapsed>1.50:raise TimeoutError('TIME_LIMIT')\n            if len(actual)!=len(expected) or any(not isinstance(a,Integral) or isinstance(a,bool) or int(a)!=b for a,b in zip(actual,expected)):raise ValueError('WRONG_ANSWER')\n            conn.send(('OK',elapsed))\n        conn.send('DONE')\n    except BaseException as e:\n        conn.send(('FAIL',type(e).__name__,str(e)))\nif __name__=='__main__':\n    rx,tx=mp.Pipe(False)\n    p=mp.Process(target=worker,args=(sys.argv[1],tx))\n    p.start()\n    try:\n        peak=0\n        while True:\n            if not rx.poll(30):raise RuntimeError('setup timeout')\n            msg=rx.recv()\n            if msg=='DONE':break\n            if msg!='READY':raise RuntimeError(msg)\n            if not rx.poll(2.5):raise TimeoutError('TIME_LIMIT')\n            msg=rx.recv()\n            if msg[0]!='OK':raise RuntimeError(msg)\n            peak=max(peak,msg[1])\n        print('max_call_s',round(peak,6))\n        print('JUDGE_PASS')\n    finally:\n        p.terminate()\n        p.join()\n",
+    "verification_note": "独立 oracle 对照通过；朴素实现超出限时。"
+  },
+  {
+    "id": "HB2_12",
+    "track": "Code",
+    "title": "换根路径的第 k 站",
+    "prompt": "route(parent,queries)：节点 0 为根，parent[0]=0，其余 0≤parent[i]<i。每次 (u,v,k) 求从 u 到 v 的唯一简单路径上编号为 k 的顶点（u 为第 0 站），k 越界返回 −1。查询互相独立，按输入顺序输出。n 和查询数均为 1 至 75000。 提交只含 Python 源码的 submission.py，定义所列函数，返回一维整数序列。每个用例从函数调用到结果转为列表限 1.50 秒，导入和生成输入不计。仅允许标准库和 NumPy；禁止 scipy、cv2、numba、外部进程及文件或网络访问。",
+    "image": null,
+    "gold": {
+      "reference": "def route(parent,queries):\n    n=len(parent)\n    depth=[0]*n\n    for i in range(1,n):depth[i]=depth[parent[i]]+1\n    up=[parent]\n    for _ in range(1,n.bit_length()):\n        a=up[-1]\n        up.append([a[p] for p in a])\n    def lift(i,k):\n        j=0\n        while k:\n            if k&1:i=up[j][i]\n            k//=2;j+=1\n        return i\n    out=[]\n    for u,v,k in queries:\n        a,b=u,v\n        if depth[a]<depth[b]:a,b=b,a\n        a=lift(a,depth[a]-depth[b])\n        if a!=b:\n            for row in reversed(up):\n                if row[a]!=row[b]:a,b=row[a],row[b]\n            a=parent[a]\n        left=depth[u]-depth[a]\n        d=left+depth[v]-depth[a]\n        out.append(-1 if k<0 or k>d else lift(u,k) if k<=left else lift(v,d-k))\n    return out\n",
+      "baseline": "def route(parent,queries):\n    out=[]\n    for u,v,k in queries:\n        a=[u];b=[v]\n        while a[-1]:a.append(parent[a[-1]])\n        while b[-1]:b.append(parent[b[-1]])\n        while a and b and a[-1]==b[-1]:l=a.pop();b.pop()\n        path=a+[l]+b[::-1]\n        out.append(path[k] if 0<=k<len(path) else -1)\n    return out\n"
+    },
+    "judge_harness": "import sys, time, random, importlib.util, multiprocessing as mp\nfrom numbers import Integral\nrng=random.Random(62419)\ndef route_cases():\n    for n in [1,2,3,4,5,7,11,13,17,23,36,90]:\n        p=[0]+[rng.randrange(i) for i in range(1,n)]\n        def line(i):\n            a=[i]\n            while i:i=p[i];a.append(i)\n            return a\n        qs=[];out=[]\n        for _ in range(400):\n            u,v=rng.choices(range(n),k=2)\n            a,b=line(u),line(v)\n            while a and b and a[-1]==b[-1]:l=a.pop();b.pop()\n            path=a+[l]+b[::-1]\n            k=rng.randint(-2,len(path)+1);qs.append((u,v,k))\n            out.append(path[k] if 0<=k<len(path) else -1)\n        yield (p,qs),out\n    n=75000;p=[0,*range(n-1)]\n    qs=[(rng.randrange(n),rng.randrange(n),rng.randrange(n)) for _ in range(n)]\n    yield (p,qs),[u+(k if v>=u else -k) if k<=abs(u-v) else -1 for u,v,k in qs]\n\ndef worker(path,conn):\n    try:\n        spec=importlib.util.spec_from_file_location('submission',path)\n        m=importlib.util.module_from_spec(spec)\n        spec.loader.exec_module(m)\n        for args,expected in route_cases():\n            conn.send('READY')\n            start=time.perf_counter()\n            actual=list(m.route(*args))\n            elapsed=time.perf_counter()-start\n            if elapsed>1.50:raise TimeoutError('TIME_LIMIT')\n            if len(actual)!=len(expected) or any(not isinstance(a,Integral) or isinstance(a,bool) or int(a)!=b for a,b in zip(actual,expected)):raise ValueError('WRONG_ANSWER')\n            conn.send(('OK',elapsed))\n        conn.send('DONE')\n    except BaseException as e:\n        conn.send(('FAIL',type(e).__name__,str(e)))\nif __name__=='__main__':\n    rx,tx=mp.Pipe(False)\n    p=mp.Process(target=worker,args=(sys.argv[1],tx))\n    p.start()\n    try:\n        peak=0\n        while True:\n            if not rx.poll(30):raise RuntimeError('setup timeout')\n            msg=rx.recv()\n            if msg=='DONE':break\n            if msg!='READY':raise RuntimeError(msg)\n            if not rx.poll(2.5):raise TimeoutError('TIME_LIMIT')\n            msg=rx.recv()\n            if msg[0]!='OK':raise RuntimeError(msg)\n            peak=max(peak,msg[1])\n        print('max_call_s',round(peak,6))\n        print('JUDGE_PASS')\n    finally:\n        p.terminate()\n        p.join()\n",
+    "verification_note": "独立 oracle 对照通过；朴素实现超出限时。"
+  },
+  {
+    "id": "HB2_13",
+    "track": "Trap",
+    "title": "平台支承的瞬时平衡",
+    "prompt": "平面刚体以三根仅承轴力的无预应力理想铰杆连接固定地基。各杆按 (地锚；平台铰点) 给出坐标（m）：((8,3);(5,3))、((2,11);(2,7))、((11,15);(5,7))。在平台点 (4,1) 施力 (2,−1) kN。判定当前构形能否静力平衡。返回 status（EQUILIBRIUM 或 INCOMPATIBLE）、长度约束雅可比秩 rank、令逆时针虚转角为 1 时平台原点的相容虚位移 dx,dy，以及外力虚功 work（kN·m）；若无此虚运动后三项填 0。 仅输出指定键的 JSON 对象。status 必须为题述枚举之一，数值证书按题意填写，绝对误差限 1e-7。",
+    "image": null,
+    "gold": {
+      "answer": {
+        "status": "INCOMPATIBLE",
+        "rank": 2,
+        "dx": 3,
+        "dy": -2,
+        "work": 2
+      },
+      "atol": 1e-07
+    },
+    "judge_harness": null,
+    "verification_note": "jacobian 与 instantaneous_center 已交叉验证判定证书。"
+  },
+  {
+    "id": "HB2_14",
+    "track": "Trap",
+    "title": "混合热量计的循环审计",
+    "prompt": "循环装置每周仅与 600、400、300 K 三个恒温库交换热量 H、M、C（kJ，进入装置为正），净输出轴功 70 kJ。两只差动量热计经校准读得 H+3M=60 kJ、M−C=10 kJ。判定这样的循环能否存在。返回 status（POSSIBLE 或 SECOND_LAW_VIOLATION），以及 H,M,C 和装置与三库合计的每周熵变 dS（kJ/K）。 仅输出指定键的 JSON 对象。status 必须为题述枚举之一，数值证书按题意填写，绝对误差限 1e-7。",
+    "image": null,
+    "gold": {
+      "answer": {
+        "status": "SECOND_LAW_VIOLATION",
+        "H": 120,
+        "M": -20,
+        "C": -30,
+        "dS": -0.05
+      },
+      "atol": 1e-07
+    },
+    "judge_harness": null,
+    "verification_note": "reservoir_balance 与 reservoir_elimination 已交叉验证判定证书。"
+  },
+  {
+    "id": "HB2_15",
+    "track": "Trap",
+    "title": "四通道逆标定",
+    "prompt": "四个无范围限制的实数偏差 (x,y,z,w) 的线性读数依次为 2x+2y+z+w=27，x+y+z+2w=22，3x+y+w=23，5x+4y+2z+3w=63。能否唯一恢复偏差？返回 status（UNIQUE、UNDERDETERMINED 或 INCONSISTENT），系数秩 rank，以及以下证书：零空间向量首分量归一为 1 后的 n1,n2,n3,n4，和令 x=0 后一个特解的 y0,z0,w0。不存在对应证书时该组各项填 0。 仅输出指定键的 JSON 对象。status 必须为题述枚举之一，数值证书按题意填写，绝对误差限 1e-7。",
+    "image": null,
+    "gold": {
+      "answer": {
+        "status": "UNDERDETERMINED",
+        "rank": 3,
+        "n1": 1,
+        "n2": -2,
+        "n3": 3,
+        "n4": -1,
+        "y0": 14,
+        "z0": -10,
+        "w0": 9
+      },
+      "atol": 1e-07
+    },
+    "judge_harness": null,
+    "verification_note": "inverse_svd 与 inverse_elimination 已交叉验证判定证书。"
+  }
+]

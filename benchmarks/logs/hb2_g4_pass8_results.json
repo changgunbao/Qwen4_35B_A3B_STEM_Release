@@ -1,0 +1,257 @@
+[
+  {
+    "id": "HB2_01",
+    "title": "格点窄带计数",
+    "hits": 0,
+    "k": 8,
+    "pass_at_8": false,
+    "zone": "3B_HARD_WALL (NEED TOOL/DECOMP)",
+    "wall_s": 380.0,
+    "trials": [
+      {
+        "k": 1,
+        "pass": false,
+        "note": "got={'count': 316999999998109}"
+      },
+      {
+        "k": 2,
+        "pass": false,
+        "note": "got={'count': 317000000000}"
+      },
+      {
+        "k": 3,
+        "pass": false,
+        "note": "got={'count': 316999999999999049}"
+      },
+      {
+        "k": 4,
+        "pass": false,
+        "note": "got={'count': 316999999866}"
+      },
+      {
+        "k": 5,
+        "pass": false,
+        "note": "got={'count': 316999997830000000}"
+      },
+      {
+        "k": 6,
+        "pass": false,
+        "note": "got={'count': 316999998}"
+      },
+      {
+        "k": 7,
+        "pass": false,
+        "note": "got={'count': 317000000000000000}"
+      },
+      {
+        "k": 8,
+        "pass": false,
+        "note": "got={'count': 316999680999999}"
+      }
+    ]
+  },
+  {
+    "id": "HB2_03",
+    "title": "双权重集齐时间",
+    "hits": 0,
+    "k": 8,
+    "pass_at_8": false,
+    "zone": "3B_HARD_WALL (NEED TOOL/DECOMP)",
+    "wall_s": 382.4,
+    "trials": [
+      {
+        "k": 1,
+        "pass": false,
+        "note": "got={'expectation': '22815977411085399235521354803236316059401761551012015945014791206786185618709982251176253447455437286895445744145578529"
+      },
+      {
+        "k": 2,
+        "pass": false,
+        "note": "got={'expectation': 536.85767533}"
+      },
+      {
+        "k": 3,
+        "pass": false,
+        "note": "got={'expectation': 335.1768697}"
+      },
+      {
+        "k": 4,
+        "pass": false,
+        "note": "got={'expectation': '120*(sum_{k=1}^{84} 1/k - sum_{j=1}^{36} C(36,j)/(j*C(84+j,j)))'}"
+      },
+      {
+        "k": 5,
+        "pass": false,
+        "note": "got={'expectation': '14038575990978534153358233806611426637654615800965724550905594312776917009525115727275571201658535102903241700814171585"
+      },
+      {
+        "k": 6,
+        "pass": false,
+        "note": "got={'expectation': '120*(H_84 - Sum_{j=1..36} C(36,j)*(j-1)!*84!/(j+84)!) ≈ 536.7905240'}"
+      },
+      {
+        "k": 7,
+        "pass": false,
+        "note": "got={'expectation': '581105433619743178/10689714792952'}"
+      },
+      {
+        "k": 8,
+        "pass": false,
+        "note": "got={'expectation': '501.5589637299'}"
+      }
+    ]
+  },
+  {
+    "id": "HB2_06",
+    "title": "抛物线族的整数下包络",
+    "hits": 3,
+    "k": 8,
+    "pass_at_8": true,
+    "zone": "PATH_DEVIATION (RECOVERABLE)",
+    "wall_s": 404.8,
+    "trials": [
+      {
+        "k": 1,
+        "pass": false,
+        "note": "  File \"/tmp/hb2_j_2f5isirm/judge.py\", line 45, in <module> |     if msg[0]!='OK':raise RuntimeError(msg) |                     ^^^^^^^^^^^^"
+      },
+      {
+        "k": 2,
+        "pass": false,
+        "note": "  File \"/tmp/hb2_j__2otyanm/judge.py\", line 45, in <module> |     if msg[0]!='OK':raise RuntimeError(msg) |                     ^^^^^^^^^^^^"
+      },
+      {
+        "k": 3,
+        "pass": true,
+        "note": "max_call_s 0.037885 | JUDGE_PASS"
+      },
+      {
+        "k": 4,
+        "pass": false,
+        "note": "NO_PYTHON_BLOCK"
+      },
+      {
+        "k": 5,
+        "pass": true,
+        "note": "max_call_s 0.039346 | JUDGE_PASS"
+      },
+      {
+        "k": 6,
+        "pass": false,
+        "note": "  File \"/tmp/hb2_j_5ndk1bhr/judge.py\", line 45, in <module> |     if msg[0]!='OK':raise RuntimeError(msg) |                     ^^^^^^^^^^^^"
+      },
+      {
+        "k": 7,
+        "pass": false,
+        "note": "  File \"/tmp/hb2_j_5w3eg0jo/judge.py\", line 45, in <module> |     if msg[0]!='OK':raise RuntimeError(msg) |                     ^^^^^^^^^^^^"
+      },
+      {
+        "k": 8,
+        "pass": true,
+        "note": "max_call_s 0.029221 | JUDGE_PASS"
+      }
+    ]
+  },
+  {
+    "id": "HB2_09",
+    "title": "首次吸收的二阶矩",
+    "hits": 0,
+    "k": 8,
+    "pass_at_8": false,
+    "zone": "3B_HARD_WALL (NEED TOOL/DECOMP)",
+    "wall_s": 377.8,
+    "trials": [
+      {
+        "k": 1,
+        "pass": false,
+        "note": "got={'mean': 7.0801034, 'variance': 154.6235661, 'meanViaB': 7.6919541}"
+      },
+      {
+        "k": 2,
+        "pass": false,
+        "note": "got={'mean': 7.0801034, 'variance': 26.3340211, 'meanViaB': 6.0801034}"
+      },
+      {
+        "k": 3,
+        "pass": false,
+        "note": "got={'mean': '2740/387', 'variance': '3944020/149769', 'meanViaB': '11550/1409'}"
+      },
+      {
+        "k": 4,
+        "pass": false,
+        "note": "got={'mean': '2740/387', 'variance': '3944020/149769', 'meanViaB': '94064/437'}"
+      },
+      {
+        "k": 5,
+        "pass": false,
+        "note": "NO_VALID_JSON_DICT"
+      },
+      {
+        "k": 6,
+        "pass": false,
+        "note": "got={'mean': 7.080103359, 'variance': 26.334020661, 'meanViaB': 0.769230769}"
+      },
+      {
+        "k": 7,
+        "pass": false,
+        "note": "got={'mean': 7.080103359, 'variance': 26.334021275, 'meanViaB': 3.536516854}"
+      },
+      {
+        "k": 8,
+        "pass": false,
+        "note": "got={'mean': 7.080103359, 'variance': 14.515019796, 'meanViaB': 8.488372093}"
+      }
+    ]
+  },
+  {
+    "id": "HB2_10",
+    "title": "可分支的区间账本",
+    "hits": 6,
+    "k": 8,
+    "pass_at_8": true,
+    "zone": "PATH_DEVIATION (RECOVERABLE)",
+    "wall_s": 417.8,
+    "trials": [
+      {
+        "k": 1,
+        "pass": true,
+        "note": "max_call_s 0.018507 | JUDGE_PASS"
+      },
+      {
+        "k": 2,
+        "pass": true,
+        "note": "max_call_s 0.019162 | JUDGE_PASS"
+      },
+      {
+        "k": 3,
+        "pass": true,
+        "note": "max_call_s 0.018979 | JUDGE_PASS"
+      },
+      {
+        "k": 4,
+        "pass": true,
+        "note": "max_call_s 0.019047 | JUDGE_PASS"
+      },
+      {
+        "k": 5,
+        "pass": false,
+        "note": "  File \"/tmp/hb2_j__0yjw3t3/judge.py\", line 53, in <module> |     if msg[0]!='OK':raise RuntimeError(msg) |                     ^^^^^^^^^^^^"
+      },
+      {
+        "k": 6,
+        "pass": true,
+        "note": "max_call_s 0.018719 | JUDGE_PASS"
+      },
+      {
+        "k": 7,
+        "pass": true,
+        "note": "max_call_s 0.012274 | JUDGE_PASS"
+      },
+      {
+        "k": 8,
+        "pass": false,
+        "note": "  File \"/tmp/hb2_j_1tg7p51t/judge.py\", line 53, in <module> |     if msg[0]!='OK':raise RuntimeError(msg) |                     ^^^^^^^^^^^^"
+      }
+    ]
+  }
+]

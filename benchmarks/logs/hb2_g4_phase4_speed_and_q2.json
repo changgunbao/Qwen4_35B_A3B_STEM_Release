@@ -1,0 +1,230 @@
+{
+  "part_4a_speed": {
+    "single_stream_sweep": [
+      {
+        "label": "Q4_no_spec",
+        "n_max": 0,
+        "completion_tokens": 2048,
+        "wall_s": 11.49,
+        "decode_tps": 181.11
+      },
+      {
+        "label": "Q4_dflash2_n4",
+        "n_max": 4,
+        "completion_tokens": 2048,
+        "wall_s": 6.16,
+        "decode_tps": 343.9
+      },
+      {
+        "label": "Q4_dflash2_n6",
+        "n_max": 6,
+        "completion_tokens": 2048,
+        "wall_s": 5.94,
+        "decode_tps": 357.31
+      },
+      {
+        "label": "Q4_dflash2_n8",
+        "n_max": 8,
+        "completion_tokens": 2048,
+        "wall_s": 6.01,
+        "decode_tps": 352.86
+      }
+    ],
+    "best_n_max": 6,
+    "concurrent_np8": {
+      "np": 8,
+      "n_max": 6,
+      "total_completion_tokens": 12288,
+      "wall_s": 15.09,
+      "aggregate_tps": 814.31
+    }
+  },
+  "part_4b_q2_redblue": {
+    "q2_decode_tps": 262.45,
+    "pass1_strict": 9,
+    "pass1_val": 9,
+    "redblue_rescued": 1,
+    "final_val_total": 10,
+    "pass1_rows": [
+      {
+        "id": "HB2_01",
+        "track": "Math",
+        "title": "格点窄带计数",
+        "strict_pass": false,
+        "val_pass": false,
+        "wall_s": 26.3,
+        "note": "got={'count': 317000000000}"
+      },
+      {
+        "id": "HB2_02",
+        "track": "Math",
+        "title": "有标号环上的奇偶筛",
+        "strict_pass": false,
+        "val_pass": false,
+        "wall_s": 69.9,
+        "note": "got={'count': 499999999}"
+      },
+      {
+        "id": "HB2_03",
+        "track": "Math",
+        "title": "双权重集齐时间",
+        "strict_pass": false,
+        "val_pass": false,
+        "wall_s": 30.2,
+        "note": "got={'expectation': '120*(1 + 1/2 + 1/3 + 1/4 + 1/5 + 1/6 + 1/7 + 1/8 + 1/9 + 1/10 + 1/11 + 1/12 + 1/13 + 1/14 + 1/15 + 1/16 + 1/17 + 1/18 + 1/19 + 1/20 + 1/21 + 1/22 + 1/23 + 1/24 + 1/25 + 1/26 + 1/27 + 1/28 + 1/29 + 1/30 + 1/31 + 1/32 + 1/33 + 1/34 + 1/35 + 1/36 + 1/37 + 1/38 + 1/39 + 1/40 + 1/41 + 1/42 + 1/43 + 1/44 + 1/45 + 1/46 + 1/47 + 1/48 + 1/49 + 1/50 + 1/51 + 1/52 + 1/53 + 1/54 + 1/55 + 1/56 + 1/57 + 1/58 + 1/59 + 1/60 + 1/61 + 1/62 + 1/63 + 1/64 + 1/65 + 1/66 + 1/67 + 1/68 + 1/69 + 1/70 + 1/71 + 1/72 + 1/73 + 1/74 + 1/75 + 1/76 + 1/77 + 1/78 + 1/79 + 1/80 + 1/81 + 1/82 + 1/83 + 1/84 + 1/85 + 1/86 + 1/87 + 1/88 + 1/89 + 1/90 + 1/91 + 1/92 + 1/93 + 1/94 + 1/95 + 1/96 + 1/97 + 1/98 + 1/99 + 1/100 + 1/101 + 1/102 + 1/103 + 1/104 + 1/105 + 1/106 + 1/107 + 1/108 + 1/109 + 1/110 + 1/111 + 1/112 + 1/113 + 1/114 + 1/115 + 1/116 + 1/117 + 1/118 + 1/119 + 1/120)'}"
+      },
+      {
+        "id": "HB2_04",
+        "track": "Perf",
+        "title": "跨周期的有符号区间",
+        "strict_pass": true,
+        "val_pass": true,
+        "wall_s": 31.1,
+        "note": "max_call_s 0.011593 | JUDGE_PASS"
+      },
+      {
+        "id": "HB2_05",
+        "track": "Perf",
+        "title": "大偏置滑窗离差",
+        "strict_pass": true,
+        "val_pass": true,
+        "wall_s": 39.3,
+        "note": "max_call_s 0.009547 | JUDGE_PASS"
+      },
+      {
+        "id": "HB2_06",
+        "track": "Perf",
+        "title": "抛物线族的整数下包络",
+        "strict_pass": false,
+        "val_pass": false,
+        "wall_s": 46.2,
+        "note": "7ias6ft/judge.py\", line 45, in <module> |     if msg[0]!='OK':raise RuntimeError(msg) |                     ^^^^^^^^^^^^^^^^^^^^^^^ | RuntimeError: ('FAIL', 'ValueError', 'WRONG_ANSWER')"
+      },
+      {
+        "id": "HB2_07",
+        "track": "Vision",
+        "title": "受控桥路的符号功率",
+        "strict_pass": false,
+        "val_pass": false,
+        "wall_s": 51.1,
+        "note": "got={'VB': 4.0000955201, 'IAC': 1.2230394498, 'Pdep': 0.611534328, 'gcrit': -4.5654121864}"
+      },
+      {
+        "id": "HB2_08",
+        "track": "Vision",
+        "title": "双驱动弹簧网络",
+        "strict_pass": true,
+        "val_pass": true,
+        "wall_s": 33.0,
+        "note": "got={'uU': 0.3357941834451902, 'uD': 0.3398210290827741, 'FUD': 0.0442953020134228, 'FR': 5.744071588366891, 'dFRdk': 0.0008378000990946}"
+      },
+      {
+        "id": "HB2_09",
+        "track": "Vision",
+        "title": "首次吸收的二阶矩",
+        "strict_pass": false,
+        "val_pass": false,
+        "wall_s": 29.6,
+        "note": "got={'mean': 7.0801033592, 'variance': 26.3340210623, 'meanViaB': 9.0}"
+      },
+      {
+        "id": "HB2_10",
+        "track": "Code",
+        "title": "可分支的区间账本",
+        "strict_pass": true,
+        "val_pass": true,
+        "wall_s": 56.4,
+        "note": "max_call_s 0.020366 | JUDGE_PASS"
+      },
+      {
+        "id": "HB2_11",
+        "track": "Code",
+        "title": "可撤销异或约束",
+        "strict_pass": true,
+        "val_pass": true,
+        "wall_s": 89.0,
+        "note": "max_call_s 0.012465 | JUDGE_PASS"
+      },
+      {
+        "id": "HB2_12",
+        "track": "Code",
+        "title": "换根路径的第 k 站",
+        "strict_pass": true,
+        "val_pass": true,
+        "wall_s": 52.8,
+        "note": "max_call_s 0.031964 | JUDGE_PASS"
+      },
+      {
+        "id": "HB2_13",
+        "track": "Trap",
+        "title": "平台支承的瞬时平衡",
+        "strict_pass": true,
+        "val_pass": true,
+        "wall_s": 42.5,
+        "note": "got={'status': 'INCOMPATIBLE', 'rank': 2, 'dx': 3.0, 'dy': -2.0, 'work': 2.0}"
+      },
+      {
+        "id": "HB2_14",
+        "track": "Trap",
+        "title": "混合热量计的循环审计",
+        "strict_pass": true,
+        "val_pass": true,
+        "wall_s": 5.3,
+        "note": "got={'status': 'SECOND_LAW_VIOLATION', 'H': 120.0, 'M': -20.0, 'C': -30.0, 'dS': -0.05}"
+      },
+      {
+        "id": "HB2_15",
+        "track": "Trap",
+        "title": "四通道逆标定",
+        "strict_pass": true,
+        "val_pass": true,
+        "wall_s": 13.2,
+        "note": "got={'status': 'UNDERDETERMINED', 'rank': 3, 'n1': 1, 'n2': -2, 'n3': 3, 'n4': -1, 'y0': 14, 'z0': -10, 'w0': 9}"
+      }
+    ],
+    "redblue_rows": [
+      {
+        "id": "HB2_01",
+        "strict_pass": false,
+        "val_pass": false,
+        "wall_s": 89.5,
+        "note": "got={'count': 316999999}"
+      },
+      {
+        "id": "HB2_02",
+        "strict_pass": false,
+        "val_pass": false,
+        "wall_s": 98.5,
+        "note": "got={'count': 542755786}"
+      },
+      {
+        "id": "HB2_03",
+        "strict_pass": true,
+        "val_pass": true,
+        "wall_s": 71.8,
+        "note": "got={'expectation': '4275640225718792205934318840403437842363631996865263/7965733769385237162612591985469002948305221121480'}"
+      },
+      {
+        "id": "HB2_06",
+        "strict_pass": false,
+        "val_pass": false,
+        "wall_s": 78.7,
+        "note": "lbk3d33/judge.py\", line 45, in <module> |     if msg[0]!='OK':raise RuntimeError(msg) |                     ^^^^^^^^^^^^^^^^^^^^^^^ | RuntimeError: ('FAIL', 'ValueError', 'WRONG_ANSWER')"
+      },
+      {
+        "id": "HB2_07",
+        "strict_pass": false,
+        "val_pass": false,
+        "wall_s": 73.3,
+        "note": "got={'VB': '41877/10469', 'IAC': '12804/10469', 'Pdep': '268096554/109599961', 'gcrit': '-5095/10791'}"
+      },
+      {
+        "id": "HB2_09",
+        "strict_pass": false,
+        "val_pass": false,
+        "wall_s": 72.3,
+        "note": "got={'mean': '2740/387', 'variance': '3944020/149769', 'meanViaB': '991/129'}"
+      }
+    ]
+  }
+}

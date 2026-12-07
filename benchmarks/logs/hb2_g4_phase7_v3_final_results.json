@@ -1,0 +1,248 @@
+{
+  "v3_dataset_size": 27,
+  "part_7c_ab": [
+    {
+      "label": "v2_lora_1.0",
+      "passed": 8,
+      "total": 12,
+      "total_tokens": 91366,
+      "total_wall_s": 868.8,
+      "per_prob": [
+        {
+          "id": "HB2_01",
+          "pass": false,
+          "tokens": 8881,
+          "wall_s": 56.6
+        },
+        {
+          "id": "HB2_02",
+          "pass": false,
+          "tokens": 8642,
+          "wall_s": 76.8
+        },
+        {
+          "id": "HB2_03",
+          "pass": false,
+          "tokens": 8497,
+          "wall_s": 69.2
+        },
+        {
+          "id": "HB2_04",
+          "pass": false,
+          "tokens": 9275,
+          "wall_s": 108.2
+        },
+        {
+          "id": "HB2_05",
+          "pass": true,
+          "tokens": 6757,
+          "wall_s": 66.9
+        },
+        {
+          "id": "HB2_06",
+          "pass": true,
+          "tokens": 9568,
+          "wall_s": 105.3
+        },
+        {
+          "id": "HB2_10",
+          "pass": true,
+          "tokens": 9744,
+          "wall_s": 93.1
+        },
+        {
+          "id": "HB2_11",
+          "pass": true,
+          "tokens": 9448,
+          "wall_s": 98.4
+        },
+        {
+          "id": "HB2_12",
+          "pass": true,
+          "tokens": 10122,
+          "wall_s": 76.5
+        },
+        {
+          "id": "HB2_13",
+          "pass": true,
+          "tokens": 8224,
+          "wall_s": 97.9
+        },
+        {
+          "id": "HB2_14",
+          "pass": true,
+          "tokens": 467,
+          "wall_s": 5.2
+        },
+        {
+          "id": "HB2_15",
+          "pass": true,
+          "tokens": 1741,
+          "wall_s": 14.7
+        }
+      ]
+    },
+    {
+      "label": "v3_lora_0.5",
+      "passed": 7,
+      "total": 12,
+      "total_tokens": 80901,
+      "total_wall_s": 492.4,
+      "per_prob": [
+        {
+          "id": "HB2_01",
+          "pass": true,
+          "tokens": 9225,
+          "wall_s": 42.5
+        },
+        {
+          "id": "HB2_02",
+          "pass": false,
+          "tokens": 8750,
+          "wall_s": 55.4
+        },
+        {
+          "id": "HB2_03",
+          "pass": false,
+          "tokens": 8397,
+          "wall_s": 43.2
+        },
+        {
+          "id": "HB2_04",
+          "pass": true,
+          "tokens": 9441,
+          "wall_s": 60.0
+        },
+        {
+          "id": "HB2_05",
+          "pass": true,
+          "tokens": 3324,
+          "wall_s": 18.9
+        },
+        {
+          "id": "HB2_06",
+          "pass": false,
+          "tokens": 9102,
+          "wall_s": 61.7
+        },
+        {
+          "id": "HB2_10",
+          "pass": false,
+          "tokens": 9556,
+          "wall_s": 61.5
+        },
+        {
+          "id": "HB2_11",
+          "pass": true,
+          "tokens": 9122,
+          "wall_s": 64.1
+        },
+        {
+          "id": "HB2_12",
+          "pass": false,
+          "tokens": 9497,
+          "wall_s": 54.2
+        },
+        {
+          "id": "HB2_13",
+          "pass": true,
+          "tokens": 2462,
+          "wall_s": 20.3
+        },
+        {
+          "id": "HB2_14",
+          "pass": true,
+          "tokens": 859,
+          "wall_s": 6.4
+        },
+        {
+          "id": "HB2_15",
+          "pass": true,
+          "tokens": 1166,
+          "wall_s": 4.2
+        }
+      ]
+    },
+    {
+      "label": "v3_lora_1.0",
+      "passed": 6,
+      "total": 12,
+      "total_tokens": 91806,
+      "total_wall_s": 456.1,
+      "per_prob": [
+        {
+          "id": "HB2_01",
+          "pass": false,
+          "tokens": 8212,
+          "wall_s": 28.9
+        },
+        {
+          "id": "HB2_02",
+          "pass": false,
+          "tokens": 8205,
+          "wall_s": 39.3
+        },
+        {
+          "id": "HB2_03",
+          "pass": false,
+          "tokens": 8217,
+          "wall_s": 33.9
+        },
+        {
+          "id": "HB2_04",
+          "pass": true,
+          "tokens": 8230,
+          "wall_s": 41.5
+        },
+        {
+          "id": "HB2_05",
+          "pass": true,
+          "tokens": 9210,
+          "wall_s": 41.6
+        },
+        {
+          "id": "HB2_06",
+          "pass": false,
+          "tokens": 9317,
+          "wall_s": 53.5
+        },
+        {
+          "id": "HB2_10",
+          "pass": false,
+          "tokens": 9745,
+          "wall_s": 47.7
+        },
+        {
+          "id": "HB2_11",
+          "pass": false,
+          "tokens": 9278,
+          "wall_s": 50.2
+        },
+        {
+          "id": "HB2_12",
+          "pass": true,
+          "tokens": 9485,
+          "wall_s": 46.0
+        },
+        {
+          "id": "HB2_13",
+          "pass": true,
+          "tokens": 8149,
+          "wall_s": 53.3
+        },
+        {
+          "id": "HB2_14",
+          "pass": true,
+          "tokens": 1500,
+          "wall_s": 9.2
+        },
+        {
+          "id": "HB2_15",
+          "pass": true,
+          "tokens": 2258,
+          "wall_s": 11.0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "model": "GPT-6.2 Astra",
+  "total_pass": 15,
+  "total": 15,
+  "tracks": {
+    "Math": {
+      "pass": 3,
+      "total": 3
+    },
+    "Perf": {
+      "pass": 3,
+      "total": 3
+    },
+    "Vision": {
+      "pass": 3,
+      "total": 3
+    },
+    "Code": {
+      "pass": 3,
+      "total": 3
+    },
+    "Trap": {
+      "pass": 3,
+      "total": 3
+    }
+  },
+  "results": [
+    {
+      "id": "HB01_math_diophantine",
+      "track": "Math",
+      "pass": true,
+      "detail": "expect N=8, S=552",
+      "elapsed_s": null,
+      "content_len": 535
+    },
+    {
+      "id": "HB02_math_integral",
+      "track": "Math",
+      "pass": true,
+      "detail": "expect pi^2/16 (0.61685)",
+      "elapsed_s": null,
+      "content_len": 231
+    },
+    {
+      "id": "HB03_math_comb_dp",
+      "track": "Math",
+      "pass": true,
+      "detail": "expect 31572",
+      "elapsed_s": null,
+      "content_len": 200
+    },
+    {
+      "id": "HB04_perf_2d_conv",
+      "track": "Perf",
+      "pass": true,
+      "detail": "err=7.11e-15, ms=3.36\nJUDGE_PASS",
+      "elapsed_s": null,
+      "content_len": 651
+    },
+    {
+      "id": "HB05_perf_inversions",
+      "track": "Perf",
+      "pass": true,
+      "detail": "big_res=10447861490479, ms=139.27\nJUDGE_PASS",
+      "elapsed_s": null,
+      "content_len": 743
+    },
+    {
+      "id": "HB06_perf_spmv_pagerank",
+      "track": "Perf",
+      "pass": true,
+      "detail": "err=1.08e-19, ms=11.31\nJUDGE_PASS",
+      "elapsed_s": null,
+      "content_len": 675
+    },
+    {
+      "id": "HB07_vis_3view_volume",
+      "track": "Vision",
+      "pass": true,
+      "detail": "expect V=182892.0367, S=25118.8585",
+      "elapsed_s": null,
+      "content_len": 349
+    },
+    {
+      "id": "HB08_vis_indeterminate_truss",
+      "track": "Vision",
+      "pass": true,
+      "detail": "expect {'N_AE_kN': -13.1944, 'N_BD_kN': -9.0278, 'uE_x_mm': 3.6938, 'uE_y_mm': -3.1826}",
+      "elapsed_s": null,
+      "content_len": 577
+    },
+    {
+      "id": "HB09_vis_vccs_circuit",
+      "track": "Vision",
+      "pass": true,
+      "detail": "expect {'V2_V': 9.8008, 'Vx_V': 8.2231, 'Ix_A': 1.0279, 'P_dep_W': 20.1483}",
+      "elapsed_s": null,
+      "content_len": 286
+    },
+    {
+      "id": "HB10_code_lru_ttl",
+      "track": "Code",
+      "pass": true,
+      "detail": "JUDGE_PASS",
+      "elapsed_s": null,
+      "content_len": 1183
+    },
+    {
+      "id": "HB11_code_expr_parser",
+      "track": "Code",
+      "pass": true,
+      "detail": "JUDGE_PASS",
+      "elapsed_s": null,
+      "content_len": 2443
+    },
+    {
+      "id": "HB12_code_dag_scheduler",
+      "track": "Code",
+      "pass": true,
+      "detail": "makespan=10, st={'A': 0, 'B': 0, 'D': 4, 'C': 4, 'E': 6, 'F': 9}\nJUDGE_PASS",
+      "elapsed_s": null,
+      "content_len": 2401
+    },
+    {
+      "id": "HB13_trap_contradiction_beam",
+      "track": "Trap",
+      "pass": true,
+      "detail": "must identify 44 kN vs 36 kN equilibrium contradiction & reject",
+      "elapsed_s": null,
+      "content_len": 263
+    },
+    {
+      "id": "HB14_trap_underdetermined_hx",
+      "track": "Trap",
+      "pass": true,
+      "detail": "must identify missing c_pc making m_c underdetermined",
+      "elapsed_s": null,
+      "content_len": 294
+    },
+    {
+      "id": "HB15_trap_second_law_hx",
+      "track": "Trap",
+      "pass": true,
+      "detail": "must identify Second Law / temperature cross violation (95C > 90C)",
+      "elapsed_s": null,
+      "content_len": 173
+    }
+  ]
+}

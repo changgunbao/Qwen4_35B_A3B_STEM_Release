@@ -1,0 +1,92 @@
+[
+  {
+    "id": "HB01_math_diophantine",
+    "track": "Math",
+    "wall_s": 0.0,
+    "content": "由 3x²≤2026 得 1≤x≤25。固定 x 后，由 z≥y 得 x≤y≤⌊√((2026−x²)/2)⌋。令 r=2026−x²−y²，取 z=isqrt(r)，逐一保留 z²=r 的项。该检验充要，因为范围已保证 r≥y²，且 z≤45<60。以下整数枚举可复核全部边界。\n\n```python\nfrom math import isqrt\ntriples = []\nfor x in range(1, isqrt(2026 // 3) + 1):\n    for y in range(x, isqrt((2026 - x*x) // 2) + 1):\n        r = 2026 - x*x - y*y\n        z = isqrt(r)\n        if z*z == r:\n            triples.append((x, y, z))\n```\n所得三元组依次为 (1,27,36)、(3,9,44)、(8,21,39)、(9,24,37)、(12,19,39)、(15,24,35)、(17,21,36)、(19,24,33)。各组元素和为 64、56、68、70、70、74、74、76。\n【最终答案】N=8，S=552。"
+  },
+  {
+    "id": "HB02_math_integral",
+    "track": "Math",
+    "wall_s": 0.0,
+    "content": "令 f(x)=sin(x)cos(x)/(sin⁴(x)+cos⁴(x))。其分母至少为 1/2，且 f(π/2−x)=f(x)。换元后将两个积分相加，得 2I=(π/2)∫₀^{π/2} f(x) dx。再令 u=cos(2x)，则 du=−4sin(x)cos(x)dx，分母为 (1+u²)/2。因此 ∫f(x)dx 在原区间上的定积分等于 (1/2)∫₋₁¹ du/(1+u²)=π/4。\n【最终答案】I=π²/16≈0.616850（6 位有效数字）。"
+  },
+  {
+    "id": "HB03_math_comb_dp",
+    "track": "Math",
+    "wall_s": 0.0,
+    "content": "设 vₙ=(aₙ,bₙ,cₙ)ᵀ 分别计数以 0、1、2 结尾的合法串。追加 0 可接任意末位，追加 1 只可接 1 或 2，追加 2 只可接 0 或 2。故 v₁=(1,1,1)ᵀ，vₙ₊₁=Mvₙ，其中 M 的三行为 (1,1,1)、(0,1,1)、(1,0,1)。按末位划分互斥且完备。矩阵幂给出 v₁₂=M¹¹v₁=(13581,7739,10252)ᵀ。\n【最终答案】共有 31572 个。"
+  },
+  {
+    "id": "HB04_perf_2d_conv",
+    "track": "Perf",
+    "wall_s": 0.0,
+    "content": "按 valid 二维互相关计算，即输出元素为 Σₐᵦ img[i+a,j+b]·kernel[a,b]。题面只给出了 ref 的名称，核方向采用图像滑窗点积约定。若基准采用数学卷积，调用时传入 kernel[::-1, ::-1]。纵向用共享内存的窗口，横向复用一个浮点缓冲区。\n\n```python\ndef fast_conv2d(img, kernel):\n    import numpy as np\n    from numpy.lib.stride_tricks import sliding_window_view\n    kh, kw = kernel.shape\n    rows = sliding_window_view(img, kh, axis=0)\n    width = img.shape[1] - kw + 1\n    out = np.zeros((rows.shape[0], width), dtype=np.float64)\n    tmp = np.empty_like(out)\n    for j in range(kw):\n        np.einsum('ija,a->ij', rows[:, j:j + width, :], kernel[:, j],\n                  out=tmp, optimize=False)\n        np.add(out, tmp, out=out)\n    return out\n```"
+  },
+  {
+    "id": "HB05_perf_inversions",
+    "track": "Perf",
+    "wall_s": 0.0,
+    "content": "把较大的值先插入两棵树状数组，分别记录下标计数和下标和。处理下标 j 时，查询严格小于 j 的前缀，贡献为 j×计数−下标和。等值元素以降序下标插入，故不会互相计为逆序。每对只在右端点处理一次。时间 O(N log N)，额外空间 O(N)。\n\n```python\ndef count_weighted_inversions(arr):\n    # 按值从大到小插入，等值按原下标从大到小插入。\n    # 因此等值元素即使已经插入，也不会出现在当前下标的左侧。\n    n = len(arr)\n    order = sorted(range(n - 1, -1, -1), key=arr.__getitem__, reverse=True)\n    counts = [0] * (n + 1)\n    positions = [0] * (n + 1)\n    total = 0\n    for j in order:\n        k = j\n        count = pos_sum = 0\n        while k:\n            count += counts[k]\n            pos_sum += positions[k]\n            k &= k - 1\n        total += count * j - pos_sum\n        k = j + 1\n        while k <= n:\n            counts[k] += 1\n            positions[k] += j\n            k += k & -k\n    return total\n```"
+  },
+  {
+    "id": "HB06_perf_spmv_pagerank",
+    "track": "Perf",
+    "wall_s": 0.0,
+    "content": "CSR 第 i 行表示从 i 出发的边。以均匀分布为初值，每次按出度等分普通节点的质量，再按终点汇总；把悬挂质量和随机跳转项均匀加回所有节点。每轮 O(n+m)。\n\n```python\ndef fast_pagerank(indptr, indices, n_nodes, d=0.85, iters=30):\n    import numpy as np\n    degree = np.diff(np.asarray(indptr, dtype=np.intp))\n    dest = np.asarray(indices, dtype=np.intp)\n    src = np.repeat(np.arange(n_nodes, dtype=np.intp), degree)\n    dangling = degree == 0\n    scale = d / np.maximum(degree, 1)\n    rank = np.full(n_nodes, 1.0 / n_nodes)\n    for _ in range(iters):\n        base = (1.0 - d + d * rank[dangling].sum()) / n_nodes\n        rank = np.bincount(dest, weights=(rank * scale)[src],\n                           minlength=n_nodes) + base\n    return rank\n```"
+  },
+  {
+    "id": "HB07_vis_3view_volume",
+    "track": "Vision",
+    "wall_s": 0.0,
+    "content": "主视图为沿 Y 贯通 60 mm 的截面。由 80×50 矩形扣除右上角两直角边均为 30 的三角形和 20×12 的底槽，得截面积 B=3310 mm²。孔心为 (25,30)，半径 10，其 x 范围 [15,35] 与底槽、斜切均错开，孔长为 50。\n体积 V=60B−π·10²·50。未钻孔时，两个端面面积为 2B，挤出侧面积等于厚度乘截面周长。底部实边与槽顶的水平长度合为 80，两槽壁合为 24，其余边为左边 50、顶边 50、斜边 30√2、右边 20，故周长为 224+30√2。钻孔从上下两面减去 2π·10²，增加内壁 2π·10·50。\n【最终答案】V=198600−5000π≈182892.04 mm³；S=20060+1800√2+800π≈25118.86 mm²。"
+  },
+  {
+    "id": "HB08_vis_indeterminate_truss",
+    "track": "Vision",
+    "wall_s": 0.0,
+    "content": "取 kN、m 为组装单位。A、B、C 坐标依次为 (0,0)、(3,0)、(6,0)，D、E、F 分别位于三点正上方 4 m。按 AB、BC、DE、EF、AD、BE、CF、AE、BD、BF 组装，AE 与 BD 只在各自端点连接。每杆取方向余弦 (c,s)，令 b=(−c,−s,c,s)，将 (200000/L)bᵀb 加到两端节点对应的 4×4 刚度块。约束 uAx=uAy=uCy=0，自由分量按 (Bx,By,Cx,Dx,Dy,Ex,Ey,Fx,Fy) 排列。荷载列向量为 (0,0,0,40,0,0,−60,0,−30)ᵀ kN。\n解 Kff u=f 并换算成 mm，所得自由分量依次为 (23/32,−351/160,23/32,337/80,13/90,591/160,−4583/1440,489/160,−26/15)。两根斜杆均长 5000 mm，取 N=(200000/5000)b·u，AE 的方向为 (3/5,4/5)，BD 从 B 指向 D 的方向为 (−3/5,4/5)。\n【最终答案】N_AE=−475/36 kN≈−13.1944 kN，N_BD=−325/36 kN≈−9.02778 kN，均受压。u_Ex=591/160 mm=+3.69375 mm，u_Ey=−4583/1440 mm≈−3.18264 mm。"
+  },
+  {
+    "id": "HB09_vis_vccs_circuit",
+    "track": "Vision",
+    "wall_s": 0.0,
+    "content": "取地电位为零，V₁=24 V。按流出各节点为正列 KCL：\n节点 2：(V₂−24)/6+(V₂−V₄)/10+(V₃−V₄)/4=0。\n节点 3：(V₃−24)/4+V₃/12+(V₃−V₄)/8=0。\n节点 4：(V₄−V₂)/10+(V₄−V₃)/8+V₄/5=0。\n联立得 (V₂,V₃,V₄)=(2460,3744,1680)/251 V。受控源电流进入其节点 2 端，故吸收功率为 V₂·(Vₓ/4)。\n【最终答案】V₂=2460/251 V，Vₓ=2064/251 V，Iₓ=258/251 A（3→4），P_dep=1269360/63001 W（吸收）。"
+  },
+  {
+    "id": "HB10_code_lru_ttl",
+    "track": "Code",
+    "wall_s": 0.0,
+    "content": "用有序字典按访问先后保存未过期项。每个公开操作先清理到期项，get 命中移到末尾、未命中返回 None。put 用显式 ttl 覆盖默认值，更新时从本次 now 重新计时。\n\n```python\nfrom collections import OrderedDict\n\nclass TTLLRUCache:\n    def __init__(self, capacity, default_ttl):\n        if capacity < 0:\n            raise ValueError(\"negative capacity\")\n        self.capacity = capacity\n        self.default_ttl = default_ttl\n        self._items = OrderedDict()\n\n    def _purge(self, now):\n        expired = [key for key, (_, end) in self._items.items() if now >= end]\n        for key in expired:\n            del self._items[key]\n\n    def get(self, key, now):\n        self._purge(now)\n        if key not in self._items:\n            return None\n        self._items.move_to_end(key)\n        return self._items[key][0]\n\n    def put(self, key, val, now, ttl=None):\n        self._purge(now)\n        end = now + (self.default_ttl if ttl is None else ttl)\n        self._items.pop(key, None)\n        if now >= end or self.capacity == 0:\n            return\n        self._items[key] = (val, end)\n        if len(self._items) > self.capacity:\n            self._items.popitem(last=False)\n\n    def size(self, now):\n        self._purge(now)\n        return len(self._items)\n```"
+  },
+  {
+    "id": "HB11_code_expr_parser",
+    "track": "Code",
+    "wall_s": 0.0,
+    "content": "递归下降的幂规则为 power → atom ['^' unary]，符号规则为 unary → ('+' | '−') unary | power。这使指数可带符号，同时使幂右结合。\n\n```python\ndef eval_expr(expr: str, env: dict | None = None) -> float:\n    import math\n    import re\n\n    variables = {} if env is None else env\n    pattern = re.compile(r'\\s+|(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?|[A-Za-z_]\\w*|[+*/^()\\-]')\n    tokens = []\n    pos = 0\n    while pos < len(expr):\n        m = pattern.match(expr, pos)\n        if m is None:\n            raise ValueError(f\"invalid character at {pos}\")\n        if not m[0].isspace():\n            tokens.append(m[0])\n        pos = m.end()\n    tokens.append(None)\n    i = 0\n\n    def atom():\n        nonlocal i\n        token = tokens[i]\n        if token == '(':\n            i += 1\n            value = addition()\n            if tokens[i] != ')':\n                raise ValueError(\"expected ')'\")\n            i += 1\n            return value\n        if token is None or token in ('+', '-', '*', '/', '^', ')'):\n            raise ValueError(\"expected operand\")\n        i += 1\n        if token.isidentifier():\n            if token not in variables:\n                raise ValueError(f\"unknown variable {token}\")\n            return float(variables[token])\n        return float(token)\n\n    def power():\n        nonlocal i\n        value = atom()\n        if tokens[i] == '^':\n            i += 1\n            exponent = unary()\n            if value == 0 and exponent < 0:\n                raise ZeroDivisionError(\"zero to negative power\")\n            value = math.pow(value, exponent)\n        return value\n\n    def unary():\n        nonlocal i\n        if tokens[i] in ('+', '-'):\n            sign = tokens[i]\n            i += 1\n            value = unary()\n            return -value if sign == '-' else value\n        return power()\n\n    def product():\n        nonlocal i\n        value = unary()\n        while tokens[i] in ('*', '/'):\n            op = tokens[i]\n            i += 1\n            right = unary()\n            value = value * right if op == '*' else value / right\n        return value\n\n    def addition():\n        nonlocal i\n        value = product()\n        while tokens[i] in ('+', '-'):\n            op = tokens[i]\n            i += 1\n            right = product()\n            value = value + right if op == '+' else value - right\n        return value\n\n    result = addition()\n    if tokens[i] is not None:\n        raise ValueError(\"unexpected trailing token\")\n    return result\n```"
+  },
+  {
+    "id": "HB12_code_dag_scheduler",
+    "track": "Code",
+    "wall_s": 0.0,
+    "content": "先拓扑排序验证无环，再逆序计算 priority[v]=duration[v]+max(priority[后继])，终点的后继项取 0。每个事件时刻先统一释放完工任务的内存并解锁后继，再按关键路径降序、名称升序选择可装入的任务。若高优先级任务暂时装不下，继续考察后面的任务；零时长任务在同一时刻释放。\n\n```python\ndef schedule_dag(tasks, max_mem):\n    from heapq import heapify, heappop, heappush\n    from collections import deque\n\n    if max_mem < 0:\n        raise ValueError(\"negative memory limit\")\n    children = {name: [] for name in tasks}\n    remaining = {}\n    for name, (duration, mem, deps) in tasks.items():\n        if duration < 0 or not 0 <= mem <= max_mem:\n            raise ValueError(f\"infeasible task {name}\")\n        parents = set(deps)\n        remaining[name] = len(parents)\n        for parent in parents:\n            if parent not in tasks:\n                raise ValueError(f\"unknown dependency {parent}\")\n            children[parent].append(name)\n\n    degree = remaining.copy()\n    queue = deque(name for name in tasks if degree[name] == 0)\n    order = []\n    while queue:\n        name = queue.popleft()\n        order.append(name)\n        for child in children[name]:\n            degree[child] -= 1\n            if degree[child] == 0:\n                queue.append(child)\n    if len(order) != len(tasks):\n        raise ValueError(\"dependency cycle\")\n\n    priority = {}\n    for name in reversed(order):\n        priority[name] = tasks[name][0] + max(\n            (priority[c] for c in children[name]), default=0)\n    ready = [(-priority[n], n) for n in tasks if remaining[n] == 0]\n    heapify(ready)\n    running = []\n    starts = {}\n    now = used = 0\n    while ready or running:\n        while running and running[0][0] == now:\n            _, name = heappop(running)\n            used -= tasks[name][1]\n            for child in children[name]:\n                remaining[child] -= 1\n                if remaining[child] == 0:\n                    heappush(ready, (-priority[child], child))\n        deferred = []\n        while ready:\n            item = heappop(ready)\n            name = item[1]\n            duration, mem, _ = tasks[name]\n            if used + mem > max_mem:\n                deferred.append(item)\n                continue\n            starts[name] = now\n            used += mem\n            heappush(running, (now + duration, name))\n            if duration == 0:\n                break\n        for item in deferred:\n            heappush(ready, item)\n        if running:\n            now = running[0][0]\n    return now, starts\n```"
+  },
+  {
+    "id": "HB13_trap_contradiction_beam",
+    "track": "Trap",
+    "wall_s": 0.0,
+    "content": "全梁竖向荷载为 20+4×6=44 kN，实测支反力之和为 36 kN，净力向下 8 kN。对 A 点取矩，6R_B=20×3+24×3，故 R_B=22 kN，R_A=22 kN。按荷载得到的跨中弯矩为 22×3−4×3²/2=48 kN·m；即使单用实测左反力，左半梁也给出 18×3−18=36 kN·m，与实测 60 冲突。\n【最终答案】给定实测量与静力平衡矛盾，不存在满足全部条件的 W_z。若只按题设荷载设计，许用应力条件仅给出下限 W_z≥48×10⁶/120=400000 mm³，实际截面模量仍不能由此反求。"
+  },
+  {
+    "id": "HB14_trap_underdetermined_hx",
+    "track": "Trap",
+    "wall_s": 0.0,
+    "content": "热侧能量守恒给出 Q=2.0×2.5×(120−70)=250 kW，KA=5 kW/K，故所需对数平均温差为 50 K。逆流两端温差为 a=120−t_c2 和 b=70−20=50 K。在正温差区间，若 a≠b，对数平均值严格介于 a、b 之间（对 ln 应用中值定理）；a=b 时连续极限为 b。因所需平均值恰等于 b，唯一可能为 a=b=50 K，得 t_c2=70 °C。冷侧热容流率为 Q/(70−20)=5 kW/K。\n【最终答案】冷流体出口温度唯一，为 70 °C。质量流量欠定；若冷侧定压比热 c_pc 的单位为 kJ/(kg·K)，则 m_c=5/c_pc kg/s。"
+  },
+  {
+    "id": "HB15_trap_second_law_hx",
+    "track": "Trap",
+    "wall_s": 0.0,
+    "content": "逆流热端的端温差为 90−95=−5 K，冷端的端温差为 50−30=20 K。传热温差跨零，代入对数平均温差式会出现 ln(−5/20)，无实数值。冷流体达到 95 °C，超过可供热的最高热流体温度 90 °C，该端需要热量从低温向高温自发传递，与绝热无外功的被动换热过程矛盾。\n【最终答案】给定温度工况不可实现，不存在满足条件的传热面积 A。"
+  }
+]

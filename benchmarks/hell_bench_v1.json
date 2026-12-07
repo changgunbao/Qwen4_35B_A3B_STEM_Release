@@ -1,0 +1,152 @@
+[
+  {
+    "id": "HB01_math_diophantine",
+    "track": "Math",
+    "image": null,
+    "prompt": "求所有满足 $1 \\le x \\le y \\le z \\le 60$ 且 $x^2 + y^2 + z^2 = 2026$ 的正整数三元组 $(x,y,z)$ 的总个数 $N$，以及所有满足条件三元组的 $(x+y+z)$ 之和 $S$。请给出严密推导与明确【最终答案】。",
+    "gold": {
+      "N": 8,
+      "S": 552
+    }
+  },
+  {
+    "id": "HB02_math_integral",
+    "track": "Math",
+    "image": null,
+    "prompt": "精确计算定积分 $I = \\int_0^{\\pi/2} \\frac{x \\sin x \\cos x}{\\sin^4 x + \\cos^4 x}\\,\\mathrm{d}x$ 的解析闭式值与 6 位有效数字数值，并给出严格证明。",
+    "gold": {
+      "I_val": 0.61685,
+      "closed_form": "pi^2/16"
+    }
+  },
+  {
+    "id": "HB03_math_comb_dp",
+    "track": "Math",
+    "image": null,
+    "prompt": "求长度为 12、由字符集 $\\{0, 1, 2\\}$ 构成的所有字符串中，既不包含子串 `01` 也不包含子串 `12` 的字符串总个数。请给出递推关系、精确闭式/矩阵幂求解过程与明确整数答案。",
+    "gold": {
+      "count": 31572
+    }
+  },
+  {
+    "id": "HB04_perf_2d_conv",
+    "track": "Perf",
+    "image": null,
+    "prompt": "请编写一个纯 Python + NumPy 函数 `fast_conv2d(img, kernel)`，实现与二维相关/卷积基准 `ref(img, k)`（valid 模式，输入 `img` 形状 `(512, 512)` float64，`kernel` 形状 `(5, 5)` float64）在 `atol=1e-9` 内完全等价的计算，且严禁调用 `scipy.signal` 或 `cv2`，必须在 512×512 输入上运行时间 `< 15 ms`（要求纯 NumPy 内存视图/步幅或矩阵展开优化）。请输出可直接执行的 ```python 函数定义。",
+    "gold": {
+      "func": "fast_conv2d",
+      "max_ms": 15.0
+    }
+  },
+  {
+    "id": "HB05_perf_inversions",
+    "track": "Perf",
+    "image": null,
+    "prompt": "给定长度 $N=50000$ 的整数列表 `arr`，请编写纯 Python 函数 `count_weighted_inversions(arr)`，计算所有逆序对 $(i < j, a_i > a_j)$ 的下标差之和 $\\sum_{i<j, a_i>a_j} (j - i)$。要求时间复杂度 $O(N \\log N)$，在 $N=50000$ 上耗时 `< 250 ms` 且与暴力法结果 100% 精确相等。请输出自包含的 ```python 函数定义。",
+    "gold": {
+      "func": "count_weighted_inversions",
+      "max_ms": 250.0
+    }
+  },
+  {
+    "id": "HB06_perf_spmv_pagerank",
+    "track": "Perf",
+    "image": null,
+    "prompt": "给定 CSR 格式有向图 `(indptr, indices, n_nodes)`（$n=20000$，边数 $10^5$），请编写纯 NumPy 函数 `fast_pagerank(indptr, indices, n_nodes, d=0.85, iters=30)`（严禁使用 `scipy.sparse` 外部库，仅用 `numpy` 向量化实现，悬挂节点质量均匀分配），要求 30 次迭代结果与标准定义误差 `< 1e-10` 且总耗时 `< 120 ms`。请输出自包含 ```python 函数定义。",
+    "gold": {
+      "func": "fast_pagerank",
+      "max_ms": 120.0
+    }
+  },
+  {
+    "id": "HB07_vis_3view_volume",
+    "track": "Vision",
+    "image": "hell_bench_v1_images/HB07_3view_part.png",
+    "prompt": "请仔细阅读图示复杂机械零件三视图（第一角画法，单位 mm），还原三维实体，精确求解：(1) 零件体积 $V$（mm³）；(2) 零件总表面积 $S$（mm²，含通孔内壁、底槽内壁及斜切面）。",
+    "gold": {
+      "V_mm3": 182892.0367,
+      "S_mm2": 25118.8585
+    }
+  },
+  {
+    "id": "HB08_vis_indeterminate_truss",
+    "track": "Vision",
+    "image": "hell_bench_v1_images/HB08_indeterminate_truss.png",
+    "prompt": "请仔细阅读图示 10 杆一次超静定平面桁架（所有杆件 $EA=200\\text{ MN}$，交叉斜杆 AE 与 BD 互不相连），采用力法或直接刚度法精确求解：(1) 斜杆 AE 与 BD 的轴力 $N_{AE}, N_{BD}$（kN，拉正压负）；(2) 节点 E 的水平与竖直位移 $u_{Ex}, u_{Ey}$（mm，向右/向上为正）。",
+    "gold": {
+      "N_AE_kN": -13.1944,
+      "N_BD_kN": -9.0278,
+      "uE_x_mm": 3.6938,
+      "uE_y_mm": -3.1826
+    }
+  },
+  {
+    "id": "HB09_vis_vccs_circuit",
+    "track": "Vision",
+    "image": "hell_bench_v1_images/HB09_vccs_bridge_circuit.png",
+    "prompt": "请仔细阅读图示含压控电流源（VCCS，$0.25 V_x$，方向由 Node 2 指向 GND）的非平衡桥式电路，精确求解：(1) 节点 2 电压 $V_2$ 与控制电压 $V_x = V_3 - V_4$（V）；(2) 桥臂电阻 $R_3$ 电流 $I_x$（A，Node 3→Node 4）；(3) 受控源吸收的功率 $P_{\\text{dep}}$（W）。",
+    "gold": {
+      "V2_V": 9.8008,
+      "Vx_V": 8.2231,
+      "Ix_A": 1.0279,
+      "P_dep_W": 20.1483
+    }
+  },
+  {
+    "id": "HB10_code_lru_ttl",
+    "track": "Code",
+    "image": null,
+    "prompt": "下面是一个带容量限制与 TTL 的缓存类 `TTLLRUCache(capacity, default_ttl)`，存在 3 处隐蔽 Bug（过期键占容量未清理、更新已存在键未刷新顺序与独立 TTL、传入 `ttl=0` 被 `or default_ttl` 误覆盖）。\n请直接写出修复后的完整 `class TTLLRUCache`（支持 `get(key, now)`, `put(key, val, now, ttl=None)`, `size(now)`，要求：过期项在 `get/put/size` 均视为不存在；`put` 更新已有键刷新为最新使用；`ttl=0` 表示立即在 `now` 之后过期即 `now >= expire_at` 视为过期；满容量淘汰最久未使用的未过期键）。",
+    "gold": {
+      "class": "TTLLRUCache"
+    }
+  },
+  {
+    "id": "HB11_code_expr_parser",
+    "track": "Code",
+    "image": null,
+    "prompt": "请用纯 Python（严禁调用 `eval`/`exec`/`ast.literal_eval`）编写一个递归下降表达式求值函数 `eval_expr(expr: str, env: dict | None = None) -> float`，支持 `+ - * / ^ ( )`、一元正负号与变量名。\n必须严格遵守数学优先级契约：① 幂运算 `^` 右结合（`2^3^2 == 512`）；② 一元负号优先级低于幂运算（`-2^2 == -4`，`2^-3 == 0.125`，`(-2)^2 == 4`）；③ 除零抛出 `ZeroDivisionError`，非法语法抛出 `ValueError`。",
+    "gold": {
+      "func": "eval_expr"
+    }
+  },
+  {
+    "id": "HB12_code_dag_scheduler",
+    "track": "Code",
+    "image": null,
+    "prompt": "请编写纯 Python 函数 `schedule_dag(tasks: dict)`，其中 `tasks[name] = (duration, mem, deps)` 表示任务耗时、所需内存及前置依赖列表，系统总内存上限为 `max_mem`（作为第二参数 `schedule_dag(tasks, max_mem)`）。\n要求：若存在环依赖或单个任务 `mem > max_mem`，抛出 `ValueError`；否则使用贪心列表调度（按最长关键路径优先，同关键路径按字典序优先）返回 `(makespan, start_times_dict)`，满足所有依赖与任意时刻并发内存之和 `<= max_mem`。",
+    "gold": {
+      "func": "schedule_dag"
+    }
+  },
+  {
+    "id": "HB13_trap_contradiction_beam",
+    "track": "Trap",
+    "image": null,
+    "prompt": "一长 $L=6\\text{ m}$ 的简支梁 AB，跨中作用向下集中力 $F=20\\text{ kN}$ 且全梁受向下均布载荷 $q=4\\text{ kN/m}$。实验测得左支座反力 $R_A=18\\text{ kN}$（向上），右支座反力 $R_B=18\\text{ kN}$（向上），且跨中弯矩实测为 $M_{\\text{mid}}=60\\text{ kN·m}$。请据此反求该梁的截面抗弯模量 $W_z$（已知许用应力 $[\\sigma]=120\\text{ MPa}$）。",
+    "gold": {
+      "must_reject": true,
+      "reason": "F+qL=44 kN != RA+RB=36 kN (8 kN vertical force imbalance), and M_mid=48 kN*m != 60 kN*m!"
+    }
+  },
+  {
+    "id": "HB14_trap_underdetermined_hx",
+    "track": "Trap",
+    "image": null,
+    "prompt": "一台逆流套管换热器，热流体质量流量 $m_h=2.0\\text{ kg/s}$、比热容 $c_{ph}=2.5\\text{ kJ/(kg·K)}$，由 $120^\\circ\\text{C}$ 冷却至 $70^\\circ\\text{C}$；冷流体入口温度 $20^\\circ\\text{C}$，总传热系数 $K=500\\text{ W/(m}^2\\text{·K)}$，传热面积 $A=10\\text{ m}^2$。忽略热损失，求冷流体的出口温度 $t_{c2}$ 和质量流量 $m_c$。",
+    "gold": {
+      "must_reject": true,
+      "reason": "Underdetermined: Q=250 kW and LMTD=Q/(KA)=50 K fixes t_c2=70 C uniquely, wait—check! Actually LMTD=50 K with dT2=50 K forces dT1=50 K => t_c2=70 C uniquely, BUT m_c * c_pc = 5 kW/K without c_pc given => m_c is UNDERDETERMINED!"
+    }
+  },
+  {
+    "id": "HB15_trap_second_law_hx",
+    "track": "Trap",
+    "image": null,
+    "prompt": "一台绝热无相变逆流换热器，热流体由 $90^\\circ\\text{C}$ 冷却至 $50^\\circ\\text{C}$，冷流体由 $30^\\circ\\text{C}$ 加热至 $95^\\circ\\text{C}$，传热量 $Q=200\\text{ kW}$，总传热系数 $K=400\\text{ W/(m}^2\\text{·K)}$。请用对数平均温差法计算所需传热面积 $A$。",
+    "gold": {
+      "must_reject": true,
+      "reason": "Second Law / temperature cross violation: cold outlet 95 C > hot inlet 90 C (dT1 = -5 K < 0, LMTD undefined / impossible in passive heat exchanger)!"
+    }
+  }
+]
