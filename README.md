@@ -33,12 +33,28 @@ This release packages a local STEM inference proxy and a 0.99 MiB GGUF LoRA for 
 
 ---
 
+## Hell-Bench v3 Follow-Up (50-Problem Local Blind Suite & Repair Ablation)
+
+After the initial release, we ran **347 additional local RTX 5070 Ti evaluations** on an independent 50-problem engineering/math/vision/algorithm suite (**45 original + 5 public rewrites**):
+
+- **Main 5-Group Blind Suite (`seed=42`, no tools, 250 runs)**:
+  - **`v4 (0.99 MB, scale=0.5)`** achieved the best overall result: **`41/50 (82.0%)`**, **`40/45` original problems**, **`5/5 (100%)` original algorithms (`HB3-41..45`)**, **`8/8` Vision**, and **`37.27s` median latency** (**`-20.17%`** vs Base `46.69s`), cutting total tokens by `6.0%`.
+  - **`v4 (scale=1.0)`** confirmed the over-amplification boundary (`41/50`, but Math dropped to `6/10` and Vision to `7/8`), while `v1 (1.0)` scored `39/50` (`52.67s`) and `v2 (1.0)` scored `40/50` (`53.81s`).
+- **Dynamic Routing & Multi-Seed Check**: Request-level switching (`scale=0.0` Vision / `0.5` Text) scored **`12/12`** at `13.66 ms` median switch latency; on the 15-problem `seed=43` stratified retest, `v4_scale05` (`11/15`) again led `base` (`10/15`).
+- **Tool-Only vs Red-Blue 2.0 Ablation (`v4_scale05`'s 9 failed items, zero Turn-1 resampling)**:
+  - Fixing `max_tokens=4096` thinking truncation (`<think> + content` combined limit in `llama-server`) to `12288` boosted pure sandbox **`Tool-Only`** repair to **`7/9` (`48/50 = 96.0%` combined)** in `1,818.6s` (`108,499` tokens), outperforming same-model **`Red-Blue 2.0` (`6/9`, `47/50`)** due to self-confirmation bias when a same-weight Red critic skips independent simulation.
+
+See the complete sanitized archive in [reports/README.md](reports/README.md), [reports/HELL_BENCH_V3_FINAL_MASTER_REPORT.md](reports/HELL_BENCH_V3_FINAL_MASTER_REPORT.md), and [benchmarks/logs/hell_bench_v3/](benchmarks/logs/hell_bench_v3/track_summary.csv).
+
+---
+
 ## Repository Structure
 
 ```text
 Qwen4_35B_A3B_STEM_Release/
 ├── README.md                                  # Project overview & quick start (this file)
 ├── TECHNICAL_REPORT.md                        # Full engineering report (hardware, quant, v1-v4 LoRAs, 12 debugging logs)
+├── reports/                                   # Consolidated 4-stage & Hell-Bench v3 evaluation reports (347 local runs)
 ├── lora_weights/                              # Model card and checksums for Hugging Face adapters
 │   ├── README.md                              # Hugging Face Model Card
 │   └── SHA256SUMS.txt                          # Verifies v1, v2 and v4 GGUF files

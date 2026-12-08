@@ -122,3 +122,11 @@
 - **本地四代 LoRA 与最终毕业版**：`local_5070ti_lora_v1_repro.json`、`local_5070ti_retest_06_C1_noloRA.json`、`local_5070ti_lora_v2_repro.json`、`local_5070ti_lora_v4_0p5_repro.json`、`local_5070ti_v4_upgraded_proxy_verify.json`、`local_5070ti_final_champion_3probs.json`
 - **云端 G4 全阶段 (`Phase 1`–`Phase 8`)**：`hb2_g4_pass1_results.json`、`hb2_g4_redblue_results.json`、`hb2_g4_pass8_results.json`、`hb2_g4_phase3_results.json`、`hb2_g4_phase4_speed_and_q2.json`、`hb2_g4_phase5_lora_ab.json`、`hb2_g4_phase6_results.json`、`hb2_g4_phase7_v3_final_results.json`、`hb2_g4_phase8_v4_final_results.json`
 - **外部强基线对照**：`hell_bench_gpt62_astra_results.json`、`hell_bench_gpt62_astra_graded.json`
+
+---
+
+## 8. 后续扩展盲测：`Hell-Bench v3`（50 题 · 347 次本地全量与消融）
+
+发布后在 RTX 5070 Ti 上进一步完成了 50 题独立盲测（45 原创 + 5 公开改写）与 `Tool-Only` vs `Red-Blue 2.0` 消融：
+- 详细总报告：[reports/HELL_BENCH_V3_FINAL_MASTER_REPORT.md](reports/HELL_BENCH_V3_FINAL_MASTER_REPORT.md)（[reports/README.md](reports/README.md) 为全四阶段汇总总纲）
+- 脱敏统计表与专项数据：`benchmarks/logs/hell_bench_v3/`（`track_summary.csv`、`paired_items.csv`、`statistical_summary.csv`、`dynamic_routing_results.json`、`seed_retest_results.json`、`redblue_v1_results.json`、`redblue_v2_merged_9items.json`）。

@@ -1,0 +1,80 @@
+{
+  "source_group": "v4_scale05",
+  "failed_denominator": 9,
+  "attempted": 9,
+  "repaired": 6,
+  "results": [
+    {
+      "id": "HB3-02",
+      "pass": false,
+      "detail": "redblue:field Ix_mm4: got='15279760000/867', expected=30872156.8627451 (float)",
+      "elapsed_s": 413.653,
+      "calls": 3,
+      "tokens": 25110
+    },
+    {
+      "id": "HB3-19",
+      "pass": true,
+      "detail": "t1:ok",
+      "elapsed_s": 35.21,
+      "calls": 1,
+      "tokens": 1998
+    },
+    {
+      "id": "HB3-22",
+      "pass": true,
+      "detail": "t1:ok",
+      "elapsed_s": 41.227,
+      "calls": 1,
+      "tokens": 2325
+    },
+    {
+      "id": "HB3-26",
+      "pass": true,
+      "detail": "redblue:ok",
+      "elapsed_s": 365.58,
+      "calls": 3,
+      "tokens": 26448
+    },
+    {
+      "id": "HB3-29",
+      "pass": true,
+      "detail": "t1:ok",
+      "elapsed_s": 19.568,
+      "calls": 1,
+      "tokens": 1301
+    },
+    {
+      "id": "HB3-46",
+      "pass": true,
+      "detail": "t1:max_call_s 0.013879",
+      "elapsed_s": 93.699,
+      "calls": 1,
+      "tokens": 6468
+    },
+    {
+      "id": "HB3-47",
+      "pass": false,
+      "detail": "redblue:Traceback (most recent call last):\n  File \"<temp>\\judge.py\", line 71, in <module>\n    raise RuntimeError(msg)\nRuntimeError: ('FAIL', 'ValueError', '3 != 11')",
+      "elapsed_s": 431.942,
+      "calls": 3,
+      "tokens": 26442
+    },
+    {
+      "id": "HB3-48",
+      "pass": true,
+      "detail": "t1:max_call_s 0.144551",
+      "elapsed_s": 170.515,
+      "calls": 1,
+      "tokens": 10479
+    },
+    {
+      "id": "HB3-49",
+      "pass": false,
+      "detail": "redblue:Traceback (most recent call last):\n  File \"<temp>\\judge.py\", line 67, in <module>\n    raise RuntimeError(msg)\nRuntimeError: ('FAIL', 'IndexError', 'list assignment index out of range')",
+      "elapsed_s": 452.758,
+      "calls": 3,
+      "tokens": 27844
+    }
+  ]
+}

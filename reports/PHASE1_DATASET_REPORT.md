@@ -1,0 +1,231 @@
+# Qwen4-35B-A3B 工科做题特化 SFT 数据集质检报告
+
+## 一、总体交付与质检结论
+- **最终通过全量独立 Python `assert` 复验样本数**：**208 条**（复验通过率：**208/416 = 50.0%**）
+- **训练集 (`stem_sft_train.jsonl`)**：**188 条**（90%）
+- **内部验证集 (`stem_sft_eval.jsonl`)**：**20 条**（10%，用于 Colab 监控过拟合）
+- **盲测防泄漏核验**：材料力学《综合卷 01》全卷 + 浙大 2003 第 2/4 题、2004 第 1 题、2008 第 1/3 题均 **0 条混入**（100% 干净留出作为最终 9/9 盲测考卷）
+
+## 二、领域分布
+| 领域分类 | 样本数 | 占比 |
+| :--- | :---: | :---: |
+| 材料力学 | 136 | 65.4% |
+| 化工原理-变式防坑 | 26 | 12.5% |
+| 化工原理 | 22 | 10.6% |
+| 通用工科数值建模-防遗忘 | 16 | 7.7% |
+| 材料力学-变式防坑 | 8 | 3.8% |
+
+## 三、长度与推理链统计（中文字符）
+- **题干 (`user`)**：均值 215.9 字（最小 67，最大 615）
+- **思考链 (`<think>`)**：均值 746.5 字（最小 500，最大 1691）
+- **助手全回复 (`assistant`)**：均值 2546.0 字（估算约 1655–2164 tokens，完美落在 Colab A100 40GB 的 `max_seq_length=4096` 甜点区间！）
+
+## 四、被剔除样本明细（如有）
+- `MM_02_第 05 题`: duplicate prompt
+- `MM_02_第 06 题`: duplicate prompt
+- `MM_02_第 07 题`: duplicate prompt
+- `MM_02_第 08 题`: duplicate prompt
+- `MM_02_第 09 题`: duplicate prompt
+- `MM_02_第 10 题`: duplicate prompt
+- `MM_02_第 11 题`: duplicate prompt
+- `MM_02_第 12 题`: duplicate prompt
+- `MM_03_第 05 题`: duplicate prompt
+- `MM_03_第 06 题`: duplicate prompt
+- `MM_03_第 07 题`: duplicate prompt
+- `MM_03_第 08 题`: duplicate prompt
+- `MM_03_第 09 题`: duplicate prompt
+- `MM_03_第 10 题`: duplicate prompt
+- `MM_03_第 11 题`: duplicate prompt
+- `MM_03_第 12 题`: duplicate prompt
+- `MM_04_第 05 题`: duplicate prompt
+- `MM_04_第 06 题`: duplicate prompt
+- `MM_04_第 07 题`: duplicate prompt
+- `MM_04_第 08 题`: duplicate prompt
+- `MM_04_第 09 题`: duplicate prompt
+- `MM_04_第 10 题`: duplicate prompt
+- `MM_04_第 11 题`: duplicate prompt
+- `MM_04_第 12 题`: duplicate prompt
+- `MM_05_第 05 题`: duplicate prompt
+- `MM_05_第 06 题`: duplicate prompt
+- `MM_05_第 07 题`: duplicate prompt
+- `MM_05_第 08 题`: duplicate prompt
+- `MM_05_第 09 题`: duplicate prompt
+- `MM_05_第 10 题`: duplicate prompt
+- `MM_05_第 11 题`: duplicate prompt
+- `MM_05_第 12 题`: duplicate prompt
+- `MM_06_第 05 题`: duplicate prompt
+- `MM_06_第 06 题`: duplicate prompt
+- `MM_06_第 07 题`: duplicate prompt
+- `MM_06_第 08 题`: duplicate prompt
+- `MM_06_第 09 题`: duplicate prompt
+- `MM_06_第 10 题`: duplicate prompt
+- `MM_06_第 11 题`: duplicate prompt
+- `MM_06_第 12 题`: duplicate prompt
+- `MM_07_第 05 题`: duplicate prompt
+- `MM_07_第 06 题`: duplicate prompt
+- `MM_07_第 07 题`: duplicate prompt
+- `MM_07_第 08 题`: duplicate prompt
+- `MM_07_第 09 题`: duplicate prompt
+- `MM_07_第 10 题`: duplicate prompt
+- `MM_07_第 11 题`: duplicate prompt
+- `MM_07_第 12 题`: duplicate prompt
+- `MM_08_第 05 题`: duplicate prompt
+- `MM_08_第 06 题`: duplicate prompt
+- `MM_08_第 07 题`: duplicate prompt
+- `MM_08_第 08 题`: duplicate prompt
+- `MM_08_第 09 题`: duplicate prompt
+- `MM_08_第 10 题`: duplicate prompt
+- `MM_08_第 11 题`: duplicate prompt
+- `MM_08_第 12 题`: duplicate prompt
+- `MM_09_第 05 题`: duplicate prompt
+- `MM_09_第 06 题`: duplicate prompt
+- `MM_09_第 07 题`: duplicate prompt
+- `MM_09_第 08 题`: duplicate prompt
+- `MM_09_第 09 题`: duplicate prompt
+- `MM_09_第 10 题`: duplicate prompt
+- `MM_09_第 11 题`: duplicate prompt
+- `MM_09_第 12 题`: duplicate prompt
+- `MM_10_第 05 题`: duplicate prompt
+- `MM_10_第 06 题`: duplicate prompt
+- `MM_10_第 07 题`: duplicate prompt
+- `MM_10_第 08 题`: duplicate prompt
+- `MM_10_第 09 题`: duplicate prompt
+- `MM_10_第 10 题`: duplicate prompt
+- `MM_10_第 11 题`: duplicate prompt
+- `MM_10_第 12 题`: duplicate prompt
+- `MM_11_第 01 题`: duplicate prompt
+- `MM_11_第 05 题`: duplicate prompt
+- `MM_11_第 06 题`: duplicate prompt
+- `MM_11_第 07 题`: duplicate prompt
+- `MM_11_第 08 题`: duplicate prompt
+- `MM_11_第 09 题`: duplicate prompt
+- `MM_11_第 10 题`: duplicate prompt
+- `MM_11_第 11 题`: duplicate prompt
+- `MM_11_第 12 题`: duplicate prompt
+- `MM_12_第 01 题`: duplicate prompt
+- `MM_12_第 05 题`: duplicate prompt
+- `MM_12_第 06 题`: duplicate prompt
+- `MM_12_第 07 题`: duplicate prompt
+- `MM_12_第 08 题`: duplicate prompt
+- `MM_12_第 09 题`: duplicate prompt
+- `MM_12_第 10 题`: duplicate prompt
+- `MM_12_第 11 题`: duplicate prompt
+- `MM_12_第 12 题`: duplicate prompt
+- `MM_13_第 01 题`: duplicate prompt
+- `MM_13_第 02 题`: duplicate prompt
+- `MM_13_第 05 题`: duplicate prompt
+- `MM_13_第 06 题`: duplicate prompt
+- `MM_13_第 07 题`: duplicate prompt
+- `MM_13_第 08 题`: duplicate prompt
+- `MM_13_第 09 题`: duplicate prompt
+- `MM_13_第 10 题`: duplicate prompt
+- `MM_13_第 11 题`: duplicate prompt
+- `MM_13_第 12 题`: duplicate prompt
+- `MM_14_第 01 题`: duplicate prompt
+- `MM_14_第 05 题`: duplicate prompt
+- `MM_14_第 06 题`: duplicate prompt
+- `MM_14_第 07 题`: duplicate prompt
+- `MM_14_第 08 题`: duplicate prompt
+- `MM_14_第 09 题`: duplicate prompt
+- `MM_14_第 10 题`: duplicate prompt
+- `MM_14_第 11 题`: duplicate prompt
+- `MM_14_第 12 题`: duplicate prompt
+- `MM_15_第 01 题`: duplicate prompt
+- `MM_15_第 05 题`: duplicate prompt
+- `MM_15_第 06 题`: duplicate prompt
+- `MM_15_第 07 题`: duplicate prompt
+- `MM_15_第 08 题`: duplicate prompt
+- `MM_15_第 09 题`: duplicate prompt
+- `MM_15_第 10 题`: duplicate prompt
+- `MM_15_第 11 题`: duplicate prompt
+- `MM_15_第 12 题`: duplicate prompt
+- `MM_16_第 01 题`: duplicate prompt
+- `MM_16_第 05 题`: duplicate prompt
+- `MM_16_第 06 题`: duplicate prompt
+- `MM_16_第 07 题`: duplicate prompt
+- `MM_16_第 08 题`: duplicate prompt
+- `MM_16_第 09 题`: duplicate prompt
+- `MM_16_第 10 题`: duplicate prompt
+- `MM_16_第 11 题`: duplicate prompt
+- `MM_16_第 12 题`: duplicate prompt
+- `MM_17_第 01 题`: duplicate prompt
+- `MM_17_第 05 题`: duplicate prompt
+- `MM_17_第 06 题`: duplicate prompt
+- `MM_17_第 07 题`: duplicate prompt
+- `MM_17_第 08 题`: duplicate prompt
+- `MM_17_第 09 题`: duplicate prompt
+- `MM_17_第 10 题`: duplicate prompt
+- `MM_17_第 11 题`: duplicate prompt
+- `MM_17_第 12 题`: duplicate prompt
+- `SYNTH_CHEME_FLUID_01`: duplicate prompt
+- `SYNTH_CHEME_FLUID_02`: duplicate prompt
+- `SYNTH_CHEME_FLUID_03`: duplicate prompt
+- `SYNTH_CHEME_FLUID_04`: duplicate prompt
+- `SYNTH_CHEME_FLUID_05`: duplicate prompt
+- `SYNTH_CHEME_FLUID_06`: duplicate prompt
+- `SYNTH_CHEME_FLUID_07`: duplicate prompt
+- `SYNTH_CHEME_FLUID_08`: duplicate prompt
+- `SYNTH_CHEME_HEAT_01`: duplicate prompt
+- `SYNTH_CHEME_HEAT_02`: duplicate prompt
+- `SYNTH_CHEME_HEAT_03`: duplicate prompt
+- `SYNTH_CHEME_HEAT_04`: duplicate prompt
+- `SYNTH_CHEME_HEAT_05`: duplicate prompt
+- `SYNTH_CHEME_HEAT_06`: duplicate prompt
+- `SYNTH_CHEME_HEAT_07`: duplicate prompt
+- `SYNTH_CHEME_HEAT_08`: duplicate prompt
+- `SYNTH_CHEME_MASS_01`: duplicate prompt
+- `SYNTH_CHEME_MASS_02`: duplicate prompt
+- `SYNTH_CHEME_MASS_03`: duplicate prompt
+- `SYNTH_CHEME_MASS_04`: duplicate prompt
+- `SYNTH_CHEME_MASS_05`: duplicate prompt
+- `SYNTH_CHEME_MASS_06`: duplicate prompt
+- `SYNTH_CHEME_MASS_07`: duplicate prompt
+- `SYNTH_CHEME_MASS_08`: duplicate prompt
+- `SYNTH_CHEME_MASS_09`: duplicate prompt
+- `SYNTH_CHEME_MASS_10`: duplicate prompt
+- `SYNTH_GENERAL_PY_01`: duplicate prompt
+- `SYNTH_GENERAL_PY_02`: duplicate prompt
+- `SYNTH_GENERAL_PY_03`: duplicate prompt
+- `SYNTH_GENERAL_PY_04`: duplicate prompt
+- `SYNTH_GENERAL_PY_05`: duplicate prompt
+- `SYNTH_GENERAL_PY_06`: duplicate prompt
+- `SYNTH_GENERAL_PY_07`: duplicate prompt
+- `SYNTH_GENERAL_PY_08`: duplicate prompt
+- `SYNTH_GENERAL_PY_09`: duplicate prompt
+- `SYNTH_GENERAL_PY_10`: duplicate prompt
+- `SYNTH_GENERAL_PY_11`: duplicate prompt
+- `SYNTH_GENERAL_PY_12`: duplicate prompt
+- `SYNTH_GENERAL_PY_13`: duplicate prompt
+- `SYNTH_GENERAL_PY_14`: duplicate prompt
+- `SYNTH_GENERAL_PY_15`: duplicate prompt
+- `SYNTH_GENERAL_PY_16`: duplicate prompt
+- `SYNTH_MM_TRAPS_01`: duplicate prompt
+- `SYNTH_MM_TRAPS_02`: duplicate prompt
+- `SYNTH_MM_TRAPS_03`: duplicate prompt
+- `SYNTH_MM_TRAPS_04`: duplicate prompt
+- `SYNTH_MM_TRAPS_05`: duplicate prompt
+- `SYNTH_MM_TRAPS_06`: duplicate prompt
+- `SYNTH_MM_TRAPS_07`: duplicate prompt
+- `SYNTH_MM_TRAPS_08`: duplicate prompt
+- `ZJU_01`: duplicate prompt
+- `ZJU_02`: duplicate prompt
+- `ZJU_03`: duplicate prompt
+- `ZJU_04`: duplicate prompt
+- `ZJU_05`: duplicate prompt
+- `ZJU_06`: duplicate prompt
+- `ZJU_07`: duplicate prompt
+- `ZJU_08`: duplicate prompt
+- `ZJU_09`: duplicate prompt
+- `ZJU_10`: duplicate prompt
+- `ZJU_11`: duplicate prompt
+- `ZJU_12`: duplicate prompt
+- `ZJU_13`: duplicate prompt
+- `ZJU_14`: duplicate prompt
+- `ZJU_15`: duplicate prompt
+- `ZJU_16`: duplicate prompt
+- `ZJU_17`: duplicate prompt
+- `ZJU_18`: duplicate prompt
+- `ZJU_19`: duplicate prompt
+- `ZJU_20`: duplicate prompt
+- `ZJU_21`: duplicate prompt
+- `ZJU_22`: duplicate prompt

@@ -1,0 +1,594 @@
+{
+  "tool_only": {
+    "repaired": 7,
+    "total": 9,
+    "total_calls": 14,
+    "total_tokens": 108499,
+    "total_elapsed_s": 1818.577,
+    "results": [
+      {
+        "id": "HB3-02",
+        "track": "Mechanics",
+        "source_group": "v4_scale05",
+        "mode": "tool_only",
+        "pass": true,
+        "detail": "tool_only:ok",
+        "elapsed_s": 154.337,
+        "calls": 1,
+        "tokens": 9957,
+        "rounds": 1,
+        "sandbox_ok": true,
+        "rounds_meta": [
+          {
+            "role": "blue",
+            "round": 1,
+            "status": "ok",
+            "tokens": 9957,
+            "elapsed_s": 146.788,
+            "exec_ok": true
+          }
+        ]
+      },
+      {
+        "id": "HB3-19",
+        "track": "Geotech",
+        "source_group": "v4_scale05",
+        "mode": "tool_only",
+        "pass": true,
+        "detail": "tool_only:ok",
+        "elapsed_s": 28.887,
+        "calls": 1,
+        "tokens": 1643,
+        "rounds": 1,
+        "sandbox_ok": true,
+        "rounds_meta": [
+          {
+            "role": "blue",
+            "round": 1,
+            "status": "ok",
+            "tokens": 1643,
+            "elapsed_s": 28.736,
+            "exec_ok": true
+          }
+        ]
+      },
+      {
+        "id": "HB3-22",
+        "track": "Geotech",
+        "source_group": "v4_scale05",
+        "mode": "tool_only",
+        "pass": true,
+        "detail": "tool_only:ok",
+        "elapsed_s": 44.371,
+        "calls": 1,
+        "tokens": 2583,
+        "rounds": 1,
+        "sandbox_ok": true,
+        "rounds_meta": [
+          {
+            "role": "blue",
+            "round": 1,
+            "status": "ok",
+            "tokens": 2583,
+            "elapsed_s": 44.229,
+            "exec_ok": true
+          }
+        ]
+      },
+      {
+        "id": "HB3-26",
+        "track": "Math",
+        "source_group": "v4_scale05",
+        "mode": "tool_only",
+        "pass": true,
+        "detail": "tool_only:ok",
+        "elapsed_s": 275.929,
+        "calls": 2,
+        "tokens": 19383,
+        "rounds": 2,
+        "sandbox_ok": false,
+        "rounds_meta": [
+          {
+            "role": "blue",
+            "round": 1,
+            "status": "ok",
+            "tokens": 9558,
+            "elapsed_s": 135.917,
+            "exec_ok": false
+          },
+          {
+            "role": "blue",
+            "round": 2,
+            "status": "ok",
+            "tokens": 9825,
+            "elapsed_s": 139.433,
+            "exec_ok": false
+          }
+        ]
+      },
+      {
+        "id": "HB3-29",
+        "track": "Math",
+        "source_group": "v4_scale05",
+        "mode": "tool_only",
+        "pass": true,
+        "detail": "tool_only:ok",
+        "elapsed_s": 130.488,
+        "calls": 2,
+        "tokens": 8126,
+        "rounds": 2,
+        "sandbox_ok": false,
+        "rounds_meta": [
+          {
+            "role": "blue",
+            "round": 1,
+            "status": "ok",
+            "tokens": 2655,
+            "elapsed_s": 42.214,
+            "exec_ok": false
+          },
+          {
+            "role": "blue",
+            "round": 2,
+            "status": "ok",
+            "tokens": 5471,
+            "elapsed_s": 87.001,
+            "exec_ok": false
+          }
+        ]
+      },
+      {
+        "id": "HB3-46",
+        "track": "Algorithm",
+        "source_group": "v4_scale05",
+        "mode": "tool_only",
+        "pass": true,
+        "detail": "tool_only:max_call_s 0.005799",
+        "elapsed_s": 115.927,
+        "calls": 1,
+        "tokens": 7262,
+        "rounds": 1,
+        "sandbox_ok": true,
+        "rounds_meta": [
+          {
+            "role": "blue",
+            "round": 1,
+            "status": "ok",
+            "tokens": 7262,
+            "elapsed_s": 113.436,
+            "exec_ok": true
+          }
+        ]
+      },
+      {
+        "id": "HB3-47",
+        "track": "Algorithm",
+        "source_group": "v4_scale05",
+        "mode": "tool_only",
+        "pass": false,
+        "detail": "tool_only:Traceback (most recent call last):\n  File \"<temp>\\judge.py\", line 68, in <module>\n    raise TimeoutError(\"TIME_LIMIT\")\nTimeoutError: TIME_LIMIT",
+        "elapsed_s": 382.845,
+        "calls": 2,
+        "tokens": 20956,
+        "rounds": 2,
+        "sandbox_ok": false,
+        "rounds_meta": [
+          {
+            "role": "blue",
+            "round": 1,
+            "status": "ok",
+            "tokens": 10478,
+            "elapsed_s": 170.375,
+            "exec_ok": false
+          },
+          {
+            "role": "blue",
+            "round": 2,
+            "status": "ok",
+            "tokens": 10478,
+            "elapsed_s": 176.229,
+            "exec_ok": false
+          }
+        ]
+      },
+      {
+        "id": "HB3-48",
+        "track": "Algorithm",
+        "source_group": "v4_scale05",
+        "mode": "tool_only",
+        "pass": false,
+        "detail": "tool_only:Traceback (most recent call last):\n  File \"<temp>\\judge.py\", line 78, in <module>\n    raise RuntimeError(msg)\nRuntimeError: ('FAIL', 'NameError', \"name 'bisect_left' is not defined\")",
+        "elapsed_s": 351.614,
+        "calls": 2,
+        "tokens": 19324,
+        "rounds": 2,
+        "sandbox_ok": false,
+        "rounds_meta": [
+          {
+            "role": "blue",
+            "round": 1,
+            "status": "ok",
+            "tokens": 9695,
+            "elapsed_s": 173.723,
+            "exec_ok": false
+          },
+          {
+            "role": "blue",
+            "round": 2,
+            "status": "ok",
+            "tokens": 9629,
+            "elapsed_s": 177.602,
+            "exec_ok": false
+          }
+        ]
+      },
+      {
+        "id": "HB3-49",
+        "track": "Algorithm",
+        "source_group": "v4_scale05",
+        "mode": "tool_only",
+        "pass": true,
+        "detail": "tool_only:max_call_s 0.034213",
+        "elapsed_s": 334.179,
+        "calls": 2,
+        "tokens": 19265,
+        "rounds": 2,
+        "sandbox_ok": true,
+        "rounds_meta": [
+          {
+            "role": "blue",
+            "round": 1,
+            "status": "ok",
+            "tokens": 9721,
+            "elapsed_s": 168.894,
+            "exec_ok": false
+          },
+          {
+            "role": "blue",
+            "round": 2,
+            "status": "ok",
+            "tokens": 9544,
+            "elapsed_s": 154.951,
+            "exec_ok": true
+          }
+        ]
+      }
+    ]
+  },
+  "redblue_v2": {
+    "repaired": 6,
+    "total": 9,
+    "total_calls": 24,
+    "total_tokens": 116099,
+    "total_elapsed_s": 2136.431,
+    "results": [
+      {
+        "id": "HB3-02",
+        "track": "Mechanics",
+        "source_group": "v4_scale05",
+        "mode": "redblue_v2",
+        "pass": true,
+        "detail": "redblue_v2:ok",
+        "elapsed_s": 209.468,
+        "calls": 2,
+        "tokens": 13517,
+        "rounds": 1,
+        "sandbox_ok": true,
+        "rounds_meta": [
+          {
+            "role": "red",
+            "round": 1,
+            "status": "ok",
+            "tokens": 5120,
+            "elapsed_s": 75.422,
+            "exec_ok": false
+          },
+          {
+            "role": "blue",
+            "round": 1,
+            "status": "ok",
+            "tokens": 8397,
+            "elapsed_s": 134.039,
+            "exec_ok": true
+          }
+        ]
+      },
+      {
+        "id": "HB3-19",
+        "track": "Geotech",
+        "source_group": "v4_scale05",
+        "mode": "redblue_v2",
+        "pass": true,
+        "detail": "redblue_v2:ok",
+        "elapsed_s": 58.56,
+        "calls": 2,
+        "tokens": 2918,
+        "rounds": 1,
+        "sandbox_ok": true,
+        "rounds_meta": [
+          {
+            "role": "red",
+            "round": 1,
+            "status": "ok",
+            "tokens": 2560,
+            "elapsed_s": 48.369,
+            "exec_ok": false
+          },
+          {
+            "role": "blue",
+            "round": 1,
+            "status": "ok",
+            "tokens": 358,
+            "elapsed_s": 10.159,
+            "exec_ok": true
+          }
+        ]
+      },
+      {
+        "id": "HB3-22",
+        "track": "Geotech",
+        "source_group": "v4_scale05",
+        "mode": "redblue_v2",
+        "pass": true,
+        "detail": "redblue_v2:ok",
+        "elapsed_s": 72.897,
+        "calls": 2,
+        "tokens": 4069,
+        "rounds": 1,
+        "sandbox_ok": true,
+        "rounds_meta": [
+          {
+            "role": "red",
+            "round": 1,
+            "status": "ok",
+            "tokens": 2560,
+            "elapsed_s": 44.475,
+            "exec_ok": false
+          },
+          {
+            "role": "blue",
+            "round": 1,
+            "status": "ok",
+            "tokens": 1509,
+            "elapsed_s": 28.404,
+            "exec_ok": true
+          }
+        ]
+      },
+      {
+        "id": "HB3-26",
+        "track": "Math",
+        "source_group": "v4_scale05",
+        "mode": "redblue_v2",
+        "pass": false,
+        "detail": "redblue_v2:field E_T: got='63/10', expected='73/10' (exact_fraction)",
+        "elapsed_s": 108.89,
+        "calls": 2,
+        "tokens": 6451,
+        "rounds": 1,
+        "sandbox_ok": true,
+        "rounds_meta": [
+          {
+            "role": "red",
+            "round": 1,
+            "status": "ok",
+            "tokens": 5120,
+            "elapsed_s": 87.824,
+            "exec_ok": false
+          },
+          {
+            "role": "blue",
+            "round": 1,
+            "status": "ok",
+            "tokens": 1331,
+            "elapsed_s": 21.041,
+            "exec_ok": true
+          }
+        ]
+      },
+      {
+        "id": "HB3-29",
+        "track": "Math",
+        "source_group": "v4_scale05",
+        "mode": "redblue_v2",
+        "pass": true,
+        "detail": "redblue_v2:ok",
+        "elapsed_s": 51.501,
+        "calls": 2,
+        "tokens": 3051,
+        "rounds": 1,
+        "sandbox_ok": true,
+        "rounds_meta": [
+          {
+            "role": "red",
+            "round": 1,
+            "status": "ok",
+            "tokens": 2116,
+            "elapsed_s": 34.628,
+            "exec_ok": false
+          },
+          {
+            "role": "blue",
+            "round": 1,
+            "status": "ok",
+            "tokens": 935,
+            "elapsed_s": 15.765,
+            "exec_ok": true
+          }
+        ]
+      },
+      {
+        "id": "HB3-46",
+        "track": "Algorithm",
+        "source_group": "v4_scale05",
+        "mode": "redblue_v2",
+        "pass": true,
+        "detail": "redblue_v2:max_call_s 0.004664",
+        "elapsed_s": 373.575,
+        "calls": 4,
+        "tokens": 21164,
+        "rounds": 2,
+        "sandbox_ok": false,
+        "rounds_meta": [
+          {
+            "role": "red",
+            "round": 1,
+            "status": "ok",
+            "tokens": 3215,
+            "elapsed_s": 60.581,
+            "exec_ok": false
+          },
+          {
+            "role": "blue",
+            "round": 1,
+            "status": "ok",
+            "tokens": 6355,
+            "elapsed_s": 101.853,
+            "exec_ok": false
+          },
+          {
+            "role": "red",
+            "round": 2,
+            "status": "ok",
+            "tokens": 5120,
+            "elapsed_s": 89.641,
+            "exec_ok": false
+          },
+          {
+            "role": "blue",
+            "round": 2,
+            "status": "ok",
+            "tokens": 6474,
+            "elapsed_s": 118.375,
+            "exec_ok": false
+          }
+        ]
+      },
+      {
+        "id": "HB3-47",
+        "track": "Algorithm",
+        "source_group": "v4_scale05",
+        "mode": "redblue_v2",
+        "pass": false,
+        "detail": "redblue_v2:Traceback (most recent call last):\n  File \"<temp>\\judge.py\", line 68, in <module>\n    raise TimeoutError(\"TIME_LIMIT\")\nTimeoutError: TIME_LIMIT",
+        "elapsed_s": 564.709,
+        "calls": 4,
+        "tokens": 29968,
+        "rounds": 2,
+        "sandbox_ok": false,
+        "rounds_meta": [
+          {
+            "role": "red",
+            "round": 1,
+            "status": "ok",
+            "tokens": 5120,
+            "elapsed_s": 84.719,
+            "exec_ok": false
+          },
+          {
+            "role": "blue",
+            "round": 1,
+            "status": "ok",
+            "tokens": 9936,
+            "elapsed_s": 174.306,
+            "exec_ok": false
+          },
+          {
+            "role": "red",
+            "round": 2,
+            "status": "ok",
+            "tokens": 5120,
+            "elapsed_s": 86.73,
+            "exec_ok": false
+          },
+          {
+            "role": "blue",
+            "round": 2,
+            "status": "ok",
+            "tokens": 9792,
+            "elapsed_s": 181.436,
+            "exec_ok": false
+          }
+        ]
+      },
+      {
+        "id": "HB3-48",
+        "track": "Algorithm",
+        "source_group": "v4_scale05",
+        "mode": "redblue_v2",
+        "pass": false,
+        "detail": "redblue_v2:Traceback (most recent call last):\n  File \"<temp>\\judge.py\", line 78, in <module>\n    raise RuntimeError(msg)\nRuntimeError: ('FAIL', 'ValueError', '6 != 4')",
+        "elapsed_s": 588.427,
+        "calls": 4,
+        "tokens": 28820,
+        "rounds": 2,
+        "sandbox_ok": false,
+        "rounds_meta": [
+          {
+            "role": "red",
+            "round": 1,
+            "status": "ok",
+            "tokens": 5120,
+            "elapsed_s": 101.637,
+            "exec_ok": true
+          },
+          {
+            "role": "blue",
+            "round": 1,
+            "status": "ok",
+            "tokens": 8839,
+            "elapsed_s": 174.513,
+            "exec_ok": false
+          },
+          {
+            "role": "red",
+            "round": 2,
+            "status": "ok",
+            "tokens": 5120,
+            "elapsed_s": 103.426,
+            "exec_ok": false
+          },
+          {
+            "role": "blue",
+            "round": 2,
+            "status": "ok",
+            "tokens": 9741,
+            "elapsed_s": 206.734,
+            "exec_ok": false
+          }
+        ]
+      },
+      {
+        "id": "HB3-49",
+        "track": "Algorithm",
+        "source_group": "v4_scale05",
+        "mode": "redblue_v2",
+        "pass": true,
+        "detail": "redblue_v2:max_call_s 0.100744",
+        "elapsed_s": 108.404,
+        "calls": 2,
+        "tokens": 6141,
+        "rounds": 1,
+        "sandbox_ok": true,
+        "rounds_meta": [
+          {
+            "role": "red",
+            "round": 1,
+            "status": "ok",
+            "tokens": 2560,
+            "elapsed_s": 43.188,
+            "exec_ok": false
+          },
+          {
+            "role": "blue",
+            "round": 1,
+            "status": "ok",
+            "tokens": 3581,
+            "elapsed_s": 63.297,
+            "exec_ok": true
+          }
+        ]
+      }
+    ]
+  }
+}

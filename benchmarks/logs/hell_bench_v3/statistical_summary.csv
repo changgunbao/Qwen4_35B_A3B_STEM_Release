@@ -1,0 +1,329 @@
+group,id,track,source_type,has_image,seed,status,pass,elapsed_s,ttft_s,prompt_tokens,completion_tokens,decode_tps,draft_accept_rate,detail
+base,HB3-01,Mechanics,original,False,42,ok,True,36.63,1.56,292,2168,61.79,0.2796,ok
+base,HB3-02,Mechanics,original,False,42,ok,False,138.525,1.109,399,8367,60.88,0.3842,"field yc_mm: got='-45/17', expected=-5.294117647058823 (float)"
+base,HB3-03,Mechanics,original,False,42,ok,True,27.305,1.165,310,1691,64.66,0.4271,ok
+base,HB3-04,Mechanics,original,False,42,ok,True,146.751,1.141,319,8318,57.12,0.3795,ok
+base,HB3-05,Mechanics,original,False,42,ok,True,90.715,1.282,320,5751,64.3,0.4314,ok
+base,HB3-06,Mechanics,original,False,42,ok,True,149.027,1.205,329,7394,50.01,0.3049,ok
+base,HB3-07,Mechanics,original,False,42,ok,True,96.408,1.09,247,6215,65.19,0.4754,ok
+base,HB3-08,Mechanics,original,False,42,ok,True,44.761,1.096,279,3086,70.66,0.5101,ok
+base,HB3-09,Mechanics,original,False,42,ok,True,150.862,1.078,259,7081,47.27,0.2367,ok
+base,HB3-10,Mechanics,original,False,42,ok,True,31.694,1.086,250,1815,59.27,0.3604,ok
+base,HB3-11,Mechanics,original,False,42,ok,True,23.346,1.124,310,1501,67.51,0.4702,ok
+base,HB3-12,Mechanics,original,False,42,ok,True,169.732,1.148,314,7769,46.08,0.2697,ok
+base,HB3-13,Geotech,original,False,42,ok,True,172.167,1.245,374,8286,48.47,0.2734,ok
+base,HB3-14,Geotech,original,False,42,ok,False,25.961,1.143,320,1682,67.74,0.4235,"field S1_m: got=0.1587, expected=0.15865092176355994 (float)"
+base,HB3-15,Geotech,original,False,42,ok,True,36.282,1.123,262,1977,56.2,0.3339,ok
+base,HB3-16,Geotech,original,False,42,ok,True,8.118,1.133,348,550,78.61,0.6298,ok
+base,HB3-17,Geotech,original,False,42,ok,False,27.984,1.103,283,1928,71.69,0.4333,"field u_cr_kPa: got=20.57, expected=20.566131022292303 (float)"
+base,HB3-18,Geotech,original,False,42,ok,True,115.097,1.088,275,6001,52.63,0.3124,ok
+base,HB3-19,Geotech,original,False,42,ok,True,77.964,1.146,301,3904,50.81,0.2789,ok
+base,HB3-20,Geotech,original,False,42,ok,True,14.682,1.09,273,880,64.67,0.4079,ok
+base,HB3-21,Geotech,original,False,42,ok,True,73.884,1.12,312,5271,72.43,0.4763,ok
+base,HB3-22,Geotech,original,False,42,ok,True,12.303,1.138,320,705,63.06,0.4218,ok
+base,HB3-23,Math,original,False,42,ok,True,114.318,1.028,229,8824,77.88,0.5375,ok
+base,HB3-24,Math,original,False,42,ok,False,17.948,1.057,236,1076,63.65,0.4427,"field cond_E: got='18/7', expected='3' (exact_fraction)"
+base,HB3-25,Math,original,False,42,ok,True,113.369,1.165,265,8217,73.23,0.5251,ok
+base,HB3-26,Math,original,False,42,ok,True,102.273,1.077,208,8224,81.26,0.5905,ok
+base,HB3-27,Math,original,False,42,ok,True,107.586,1.03,217,8214,77.08,0.5108,ok
+base,HB3-28,Math,original,False,42,ok,True,10.223,1.082,261,783,85.56,0.6722,ok
+base,HB3-29,Math,original,False,42,ok,True,7.856,1.002,219,581,84.64,0.5786,ok
+base,HB3-30,Math,original,False,42,ok,True,4.744,1.023,235,267,71.49,0.5262,ok
+base,HB3-31,Math,original,False,42,ok,True,9.325,1.077,268,567,68.63,0.4646,ok
+base,HB3-32,Math,original,False,42,ok,True,24.948,1.064,260,2045,85.58,0.596,ok
+base,HB3-33,Vision,original,True,42,ok,True,26.165,4.162,1807,1437,65.27,0.4039,ok
+base,HB3-34,Vision,original,True,42,ok,True,22.869,4.087,1825,1163,61.87,0.3726,ok
+base,HB3-35,Vision,original,True,42,ok,True,32.634,4.076,1813,1987,69.54,0.4513,ok
+base,HB3-36,Vision,original,True,42,ok,True,27.109,4.086,1850,1394,60.51,0.3653,ok
+base,HB3-37,Vision,original,True,42,ok,True,39.031,4.007,1798,2186,62.39,0.3743,ok
+base,HB3-38,Vision,original,True,42,ok,True,48.61,4.1,1853,2829,63.54,0.4101,ok
+base,HB3-39,Vision,original,True,42,ok,True,21.109,3.977,1782,1119,65.26,0.4155,ok
+base,HB3-40,Vision,original,True,42,ok,True,43.649,4.036,1782,2759,69.63,0.5096,ok
+base,HB3-41,Algorithm,original,False,42,ok,True,147.13,1.123,305,9297,63.67,0.3853,max_call_s 0.088288
+base,HB3-42,Algorithm,original,False,42,ok,False,171.534,1.277,382,9967,58.54,0.3282,"Traceback (most recent call last):
+  File ""<temp>\judge.py"", line 113, in <module>
+    raise RuntimeError(msg)
+RuntimeError: ('FAIL', 'ValueError', 'mismatch')"
+base,HB3-43,Algorithm,original,False,42,ok,True,146.981,1.092,283,9193,63.01,0.377,max_call_s 0.566497
+base,HB3-44,Algorithm,original,False,42,ok,False,151.561,1.175,392,9707,64.54,0.3872,"Traceback (most recent call last):
+  File ""<temp>\judge.py"", line 117, in <module>
+    raise RuntimeError(msg)
+RuntimeError: ('FAIL', 'ValueError', ""(1, 'INF_COUNT') != (1, 1)"")"
+base,HB3-45,Algorithm,original,False,42,ok,True,29.185,1.082,265,1925,68.47,0.4471,max_call_s 0.070673
+base,HB3-46,Algorithm,public_rewrite,False,42,ok,False,152.052,1.03,238,9876,65.39,0.4028,"Traceback (most recent call last):
+  File ""<temp>\judge.py"", line 68, in <module>
+    raise RuntimeError(msg)
+RuntimeError: ('FAIL', 'ValueError', 'mismatch')"
+base,HB3-47,Algorithm,public_rewrite,False,42,ok,False,166.784,1.146,256,10060,60.73,0.3714,"Traceback (most recent call last):
+  File ""<temp>\judge.py"", line 68, in <module>
+    raise TimeoutError(""TIME_LIMIT"")
+TimeoutError: TIME_LIMIT"
+base,HB3-48,Algorithm,public_rewrite,False,42,ok,False,149.137,1.103,276,9494,64.13,0.3741,"Traceback (most recent call last):
+  File ""<temp>\judge.py"", line 78, in <module>
+    raise RuntimeError(msg)
+RuntimeError: ('FAIL', 'IndexError', 'array assignment index out of range')"
+base,HB3-49,Algorithm,public_rewrite,False,42,ok,False,141.894,0.99,212,8987,63.78,0.3896,"Traceback (most recent call last):
+  File ""<temp>\judge.py"", line 67, in <module>
+    raise RuntimeError(msg)
+RuntimeError: ('FAIL', 'TypeError', ""unsupported operand type(s) for +=: 'int' and 'list'"")"
+base,HB3-50,Algorithm,public_rewrite,False,42,ok,True,64.361,1.123,292,4406,69.66,0.455,max_call_s 0.057653
+v1_scale1,HB3-01,Mechanics,original,False,42,ok,False,32.28,1.576,292,1543,50.22,0.2494,"field R_kN: got='44/3', expected=12.0 (float)"
+v1_scale1,HB3-02,Mechanics,original,False,42,ok,False,141.569,1.087,399,8431,60.01,0.3543,"field yc_mm: got=-2.6470588235294117, expected=-5.294117647058823 (float)"
+v1_scale1,HB3-03,Mechanics,original,False,42,ok,True,55.964,1.091,310,3825,69.69,0.4555,ok
+v1_scale1,HB3-04,Mechanics,original,False,42,ok,True,83.823,1.102,319,5883,71.11,0.498,ok
+v1_scale1,HB3-05,Mechanics,original,False,42,ok,True,83.475,1.099,320,5729,69.54,0.449,ok
+v1_scale1,HB3-06,Mechanics,original,False,42,ok,True,127.752,1.08,329,6574,51.89,0.3151,ok
+v1_scale1,HB3-07,Mechanics,original,False,42,ok,True,38.875,1.009,247,2641,69.72,0.4421,ok
+v1_scale1,HB3-08,Mechanics,original,False,42,ok,True,36.638,1.027,279,2506,70.35,0.4905,ok
+v1_scale1,HB3-09,Mechanics,original,False,42,ok,True,173.393,1.024,259,8209,47.62,0.2396,ok
+v1_scale1,HB3-10,Mechanics,original,False,42,ok,True,33.861,1.031,250,2062,62.78,0.3771,ok
+v1_scale1,HB3-11,Mechanics,original,False,42,ok,True,22.423,1.07,310,1517,71.0,0.451,ok
+v1_scale1,HB3-12,Mechanics,original,False,42,ok,True,165.028,1.048,314,8264,50.39,0.2878,ok
+v1_scale1,HB3-13,Geotech,original,False,42,ok,True,161.212,1.125,374,8288,51.77,0.2982,ok
+v1_scale1,HB3-14,Geotech,original,False,42,ok,True,20.453,1.117,320,1317,68.06,0.4178,ok
+v1_scale1,HB3-15,Geotech,original,False,42,ok,True,7.304,1.036,262,452,71.96,0.517,ok
+v1_scale1,HB3-16,Geotech,original,False,42,ok,True,78.834,1.116,348,3912,50.32,0.2899,ok
+v1_scale1,HB3-17,Geotech,original,False,42,ok,True,29.055,1.027,283,1893,67.5,0.4203,ok
+v1_scale1,HB3-18,Geotech,original,False,42,ok,False,144.953,1.044,275,8234,57.21,0.3572,"field F_kN_per_m: got='700/3', expected=206.66666666666666 (float)"
+v1_scale1,HB3-19,Geotech,original,False,42,ok,True,13.594,1.084,301,770,61.47,0.4084,ok
+v1_scale1,HB3-20,Geotech,original,False,42,ok,True,19.015,1.008,273,1200,66.59,0.4073,ok
+v1_scale1,HB3-21,Geotech,original,False,42,ok,True,52.808,1.081,312,3640,70.35,0.4778,ok
+v1_scale1,HB3-22,Geotech,original,False,42,ok,True,19.562,1.07,320,1177,63.6,0.4107,ok
+v1_scale1,HB3-23,Math,original,False,42,ok,True,107.555,0.947,229,8226,77.15,0.5442,ok
+v1_scale1,HB3-24,Math,original,False,42,ok,False,19.704,1.03,236,1239,66.29,0.4681,"field prob: got='3/5', expected='7/10' (exact_fraction)"
+v1_scale1,HB3-25,Math,original,False,42,ok,True,81.124,1.039,265,5598,69.89,0.4861,ok
+v1_scale1,HB3-26,Math,original,False,42,ok,False,104.394,0.962,208,8231,79.57,0.5877,"field Var_T: got='1251/100', expected='2403/100' (exact_fraction)"
+v1_scale1,HB3-27,Math,original,False,42,ok,True,109.573,0.98,217,8218,75.67,0.5317,ok
+v1_scale1,HB3-28,Math,original,False,42,ok,True,68.974,1.004,261,5535,81.42,0.6245,ok
+v1_scale1,HB3-29,Math,original,False,42,ok,True,8.355,0.961,219,636,85.88,0.5812,ok
+v1_scale1,HB3-30,Math,original,False,42,ok,True,6.042,0.964,235,346,67.94,0.4935,ok
+v1_scale1,HB3-31,Math,original,False,42,ok,True,10.345,1.046,268,599,64.31,0.4486,ok
+v1_scale1,HB3-32,Math,original,False,42,ok,True,20.063,0.973,260,1593,83.4,0.6096,ok
+v1_scale1,HB3-33,Vision,original,True,42,ok,True,27.227,4.061,1807,1556,67.13,0.4849,ok
+v1_scale1,HB3-34,Vision,original,True,42,ok,True,29.307,4.069,1825,1546,61.22,0.3981,ok
+v1_scale1,HB3-35,Vision,original,True,42,ok,True,36.585,4.139,1813,1996,61.49,0.4124,ok
+v1_scale1,HB3-36,Vision,original,True,42,ok,True,26.166,4.015,1850,1297,58.51,0.3629,ok
+v1_scale1,HB3-37,Vision,original,True,42,ok,True,36.446,3.985,1798,2232,68.73,0.4681,ok
+v1_scale1,HB3-38,Vision,original,True,42,ok,True,52.529,3.978,1853,2763,56.89,0.3362,ok
+v1_scale1,HB3-39,Vision,original,True,42,ok,True,23.262,3.876,1782,1216,62.68,0.3968,ok
+v1_scale1,HB3-40,Vision,original,True,42,ok,True,36.33,3.938,1782,2271,70.08,0.5493,ok
+v1_scale1,HB3-41,Algorithm,original,False,42,ok,False,143.136,1.036,305,9302,65.46,0.4418,"Traceback (most recent call last):
+  File ""<temp>\judge.py"", line 78, in <module>
+    raise RuntimeError(msg)
+RuntimeError: ('FAIL', 'ValueError', '0 != 1')"
+v1_scale1,HB3-42,Algorithm,original,False,42,timeout,False,240.042,1.158,NA,NA,NA,NA,timeout: 
+v1_scale1,HB3-43,Algorithm,original,False,42,ok,False,157.401,1.196,283,9130,58.44,0.3657,"Traceback (most recent call last):
+  File ""<temp>\judge.py"", line 73, in <module>
+    raise RuntimeError(msg)
+RuntimeError: ('FAIL', 'ValueError', '[16, 10] != [8, 10]')"
+v1_scale1,HB3-44,Algorithm,original,False,42,ok,True,153.968,1.33,392,9548,62.55,0.4154,max_call_s 0.346633
+v1_scale1,HB3-45,Algorithm,original,False,42,ok,True,31.815,1.298,265,1956,64.06,0.4269,max_call_s 0.082256
+v1_scale1,HB3-46,Algorithm,public_rewrite,False,42,ok,False,135.679,1.135,238,9136,67.9,0.4704,"Traceback (most recent call last):
+  File ""<temp>\judge.py"", line 68, in <module>
+    raise RuntimeError(msg)
+RuntimeError: ('FAIL', 'ValueError', 'mismatch')"
+v1_scale1,HB3-47,Algorithm,public_rewrite,False,42,ok,False,176.466,1.093,256,11491,65.52,0.4159,"Traceback (most recent call last):
+  File ""<temp>\judge.py"", line 71, in <module>
+    raise RuntimeError(msg)
+RuntimeError: ('FAIL', 'ValueError', '0 != 11')"
+v1_scale1,HB3-48,Algorithm,public_rewrite,False,42,ok,False,157.35,1.096,276,9476,60.64,0.4062,"Traceback (most recent call last):
+  File ""<temp>\judge.py"", line 78, in <module>
+    raise RuntimeError(msg)
+RuntimeError: ('FAIL', 'ValueError', '-6 != 0')"
+v1_scale1,HB3-49,Algorithm,public_rewrite,False,42,ok,True,124.172,1.022,212,8151,66.18,0.454,max_call_s 0.031023
+v1_scale1,HB3-50,Algorithm,public_rewrite,False,42,ok,True,142.463,1.119,292,9181,64.95,0.4325,max_call_s 0.103896
+v2_scale1,HB3-01,Mechanics,original,False,42,ok,True,101.69,3.661,292,5073,51.74,0.2821,ok
+v2_scale1,HB3-02,Mechanics,original,False,42,ok,False,130.773,1.112,399,8387,64.68,0.4133,"field sigma_max_MPa: got='326785280/8194703', expected=27.33935629390517 (float)"
+v2_scale1,HB3-03,Mechanics,original,False,42,ok,True,24.861,1.067,310,1634,68.64,0.4543,ok
+v2_scale1,HB3-04,Mechanics,original,False,42,ok,False,142.336,1.102,319,8318,58.89,0.3603,"field sigma_top_MPa: got='-102000/1201', expected=-102.41465445462114 (float)"
+v2_scale1,HB3-05,Mechanics,original,False,42,ok,True,102.508,1.075,320,7048,69.48,0.4516,ok
+v2_scale1,HB3-06,Mechanics,original,False,42,ok,True,129.591,1.139,329,6628,51.59,0.3025,ok
+v2_scale1,HB3-07,Mechanics,original,False,42,ok,True,41.361,1.009,247,2768,68.57,0.4406,ok
+v2_scale1,HB3-08,Mechanics,original,False,42,ok,True,39.133,1.056,279,2782,73.04,0.4873,ok
+v2_scale1,HB3-09,Mechanics,original,False,42,ok,True,77.41,1.031,259,4023,52.66,0.2787,ok
+v2_scale1,HB3-10,Mechanics,original,False,42,ok,False,32.467,1.01,250,2062,65.52,0.4419,"field tau_s: got=1, expected=5.0 (float)"
+v2_scale1,HB3-11,Mechanics,original,False,42,ok,True,25.392,1.136,310,1714,70.62,0.4579,ok
+v2_scale1,HB3-12,Mechanics,original,False,42,ok,True,168.233,1.106,314,8262,49.43,0.2794,ok
+v2_scale1,HB3-13,Geotech,original,False,42,ok,True,166.667,1.159,374,8288,50.07,0.2818,ok
+v2_scale1,HB3-14,Geotech,original,False,42,ok,True,20.306,1.135,320,1277,66.56,0.4151,ok
+v2_scale1,HB3-15,Geotech,original,False,42,ok,True,8.468,1.114,262,534,72.47,0.4944,ok
+v2_scale1,HB3-16,Geotech,original,False,42,ok,True,9.426,1.147,348,560,67.53,0.5687,ok
+v2_scale1,HB3-17,Geotech,original,False,42,ok,True,36.473,1.06,283,2403,67.83,0.4202,ok
+v2_scale1,HB3-18,Geotech,original,False,42,ok,True,146.293,1.073,275,8233,56.69,0.3404,ok
+v2_scale1,HB3-19,Geotech,original,False,42,ok,True,11.432,1.101,301,624,60.31,0.4185,ok
+v2_scale1,HB3-20,Geotech,original,False,42,ok,True,64.587,1.086,273,3829,60.28,0.3611,ok
+v2_scale1,HB3-21,Geotech,original,False,42,ok,True,95.742,1.099,312,6237,65.89,0.4144,ok
+v2_scale1,HB3-22,Geotech,original,False,42,ok,True,15.026,1.118,320,950,68.23,0.4755,ok
+v2_scale1,HB3-23,Math,original,False,42,ok,True,103.251,1.004,229,8227,80.45,0.5932,ok
+v2_scale1,HB3-24,Math,original,False,42,ok,True,15.016,1.038,236,885,63.24,0.4217,ok
+v2_scale1,HB3-25,Math,original,False,42,ok,True,62.828,1.094,265,4823,78.11,0.5701,ok
+v2_scale1,HB3-26,Math,original,False,42,ok,True,108.473,0.998,208,8226,76.53,0.5445,ok
+v2_scale1,HB3-27,Math,original,False,42,ok,True,117.593,1.045,217,8925,76.57,0.5503,ok
+v2_scale1,HB3-28,Math,original,False,42,ok,True,10.661,1.055,261,820,85.27,0.648,ok
+v2_scale1,HB3-29,Math,original,False,42,ok,True,43.867,1.085,219,3436,80.29,0.5579,ok
+v2_scale1,HB3-30,Math,original,False,42,ok,True,5.296,1.005,235,322,74.81,0.5216,ok
+v2_scale1,HB3-31,Math,original,False,42,ok,True,7.363,1.081,268,443,70.36,0.5068,ok
+v2_scale1,HB3-32,Math,original,False,42,ok,True,20.23,1.045,260,1544,80.43,0.569,ok
+v2_scale1,HB3-33,Vision,original,True,42,ok,True,27.218,4.121,1807,1508,65.25,0.4787,ok
+v2_scale1,HB3-34,Vision,original,True,42,ok,True,29.49,4.02,1825,1614,63.33,0.43,ok
+v2_scale1,HB3-35,Vision,original,True,42,ok,True,35.919,4.042,1813,2123,66.57,0.4564,ok
+v2_scale1,HB3-36,Vision,original,True,42,ok,True,24.064,4.056,1850,1234,61.63,0.4251,ok
+v2_scale1,HB3-37,Vision,original,True,42,ok,True,34.103,3.926,1798,2026,67.11,0.4564,ok
+v2_scale1,HB3-38,Vision,original,True,42,ok,True,80.83,4.082,1853,4527,58.97,0.369,ok
+v2_scale1,HB3-39,Vision,original,True,42,ok,True,24.295,4.017,1782,1206,59.42,0.3494,ok
+v2_scale1,HB3-40,Vision,original,True,42,ok,True,30.43,4.365,1782,1633,62.61,0.4327,ok
+v2_scale1,HB3-41,Algorithm,original,False,42,ok,True,122.529,1.107,305,8016,66.01,0.4414,max_call_s 0.299582
+v2_scale1,HB3-42,Algorithm,original,False,42,ok,False,174.498,1.247,382,10175,58.73,0.3427,"Traceback (most recent call last):
+  File ""<temp>\judge.py"", line 113, in <module>
+    raise RuntimeError(msg)
+RuntimeError: ('FAIL', 'ValueError', 'mismatch')"
+v2_scale1,HB3-43,Algorithm,original,False,42,ok,False,152.603,1.103,283,9214,60.81,0.3649,"Traceback (most recent call last):
+  File ""<temp>\judge.py"", line 73, in <module>
+    raise RuntimeError(msg)
+RuntimeError: ('FAIL', 'ValueError', '[14, 22] != [8, 10]')"
+v2_scale1,HB3-44,Algorithm,original,False,42,ok,True,156.962,1.199,392,9712,62.35,0.3981,max_call_s 0.231239
+v2_scale1,HB3-45,Algorithm,original,False,42,ok,False,44.792,1.088,265,2860,65.42,0.4379,"Traceback (most recent call last):
+  File ""<temp>\judge.py"", line 71, in <module>
+    raise RuntimeError(msg)
+RuntimeError: ('FAIL', 'ValueError', '[2, 2, 1] != [4, 2, 1]')"
+v2_scale1,HB3-46,Algorithm,public_rewrite,False,42,ok,False,143.114,1.046,238,9004,63.37,0.3946,"Traceback (most recent call last):
+  File ""<temp>\judge.py"", line 68, in <module>
+    raise RuntimeError(msg)
+RuntimeError: ('FAIL', 'IndexError', 'list index out of range')"
+v2_scale1,HB3-47,Algorithm,public_rewrite,False,42,ok,False,148.927,1.094,256,9336,63.15,0.3546,"Traceback (most recent call last):
+  File ""<temp>\judge.py"", line 68, in <module>
+    raise TimeoutError(""TIME_LIMIT"")
+TimeoutError: TIME_LIMIT"
+v2_scale1,HB3-48,Algorithm,public_rewrite,False,42,ok,False,159.552,1.129,276,9398,59.32,0.3844,"Traceback (most recent call last):
+  File ""<temp>\judge.py"", line 78, in <module>
+    raise RuntimeError(msg)
+RuntimeError: ('FAIL', 'ValueError', '-21 != 0')"
+v2_scale1,HB3-49,Algorithm,public_rewrite,False,42,ok,False,137.267,0.975,212,8977,65.86,0.426,"Traceback (most recent call last):
+  File ""<temp>\judge.py"", line 67, in <module>
+    raise RuntimeError(msg)
+RuntimeError: ('FAIL', 'ValueError', '\x15N\x104 != 514')"
+v2_scale1,HB3-50,Algorithm,public_rewrite,False,42,ok,True,132.966,1.098,292,9053,68.65,0.4648,max_call_s 0.105419
+v4_scale05,HB3-01,Mechanics,original,False,42,ok,True,47.514,1.596,292,2241,48.78,0.2456,ok
+v4_scale05,HB3-02,Mechanics,original,False,42,ok,False,140.927,1.128,399,8392,60.02,0.3768,"field sigma_max_MPa: got='2930620895/139309951', expected=27.33935629390517 (float)"
+v4_scale05,HB3-03,Mechanics,original,False,42,ok,True,20.526,1.104,310,1365,70.23,0.4755,ok
+v4_scale05,HB3-04,Mechanics,original,False,42,ok,True,146.112,1.106,319,8318,57.36,0.3615,ok
+v4_scale05,HB3-05,Mechanics,original,False,42,ok,True,80.225,1.147,320,5427,68.62,0.4417,ok
+v4_scale05,HB3-06,Mechanics,original,False,42,ok,True,104.294,1.209,329,5435,52.71,0.3195,ok
+v4_scale05,HB3-07,Mechanics,original,False,42,ok,True,41.312,1.056,247,2880,71.52,0.4795,ok
+v4_scale05,HB3-08,Mechanics,original,False,42,ok,True,39.049,1.236,279,2755,72.83,0.5256,ok
+v4_scale05,HB3-09,Mechanics,original,False,42,ok,True,163.629,1.14,259,8064,49.62,0.2636,ok
+v4_scale05,HB3-10,Mechanics,original,False,42,ok,True,28.277,1.1,250,1651,60.71,0.357,ok
+v4_scale05,HB3-11,Mechanics,original,False,42,ok,True,23.987,1.125,310,1581,69.12,0.4471,ok
+v4_scale05,HB3-12,Mechanics,original,False,42,ok,True,116.411,1.149,314,5374,46.62,0.2604,ok
+v4_scale05,HB3-13,Geotech,original,False,42,ok,True,175.126,1.162,374,8258,47.46,0.2666,ok
+v4_scale05,HB3-14,Geotech,original,False,42,ok,True,22.012,1.174,320,1340,64.26,0.393,ok
+v4_scale05,HB3-15,Geotech,original,False,42,ok,True,8.428,1.106,262,517,70.48,0.5088,ok
+v4_scale05,HB3-16,Geotech,original,False,42,ok,True,27.582,1.156,348,1405,53.13,0.3254,ok
+v4_scale05,HB3-17,Geotech,original,False,42,ok,True,32.946,1.103,283,2172,68.18,0.4336,ok
+v4_scale05,HB3-18,Geotech,original,False,42,ok,True,24.289,1.11,275,1653,71.27,0.5036,ok
+v4_scale05,HB3-19,Geotech,original,False,42,ok,False,171.44,1.133,301,8262,48.51,0.2381,"field delta_p_eff_MPa: got='170/19', expected=13.157894736842104 (float)"
+v4_scale05,HB3-20,Geotech,original,False,42,ok,True,19.361,1.094,273,1201,65.7,0.4137,ok
+v4_scale05,HB3-21,Geotech,original,False,42,ok,True,56.922,1.138,312,3829,68.62,0.4605,ok
+v4_scale05,HB3-22,Geotech,original,False,42,ok,False,35.352,1.146,320,2052,59.96,0.3547,"field sigma1_eff_kPa: got=330, expected=351.9615242270663 (float)"
+v4_scale05,HB3-23,Math,original,False,42,ok,True,121.23,1.039,229,9150,76.12,0.5525,ok
+v4_scale05,HB3-24,Math,original,False,42,ok,True,17.48,1.1,236,1053,64.23,0.4495,ok
+v4_scale05,HB3-25,Math,original,False,42,ok,True,107.415,1.117,265,8224,77.36,0.5908,ok
+v4_scale05,HB3-26,Math,original,False,42,ok,False,23.15,1.073,208,1725,78.09,0.5467,"field E_T: got='63/10', expected='73/10' (exact_fraction)"
+v4_scale05,HB3-27,Math,original,False,42,ok,True,124.273,1.011,217,8983,72.87,0.5133,ok
+v4_scale05,HB3-28,Math,original,False,42,ok,True,9.224,1.082,261,703,86.22,0.7038,ok
+v4_scale05,HB3-29,Math,original,False,42,ok,False,8.53,1.059,219,597,79.79,0.5481,"field I: got='9/32', expected='9/8' (exact_fraction)"
+v4_scale05,HB3-30,Math,original,False,42,ok,True,4.823,1.106,235,274,73.45,0.5529,ok
+v4_scale05,HB3-31,Math,original,False,42,ok,True,9.978,1.12,268,619,69.77,0.5037,ok
+v4_scale05,HB3-32,Math,original,False,42,ok,True,20.968,1.061,260,1697,85.2,0.6464,ok
+v4_scale05,HB3-33,Vision,original,True,42,ok,True,25.819,4.216,1807,1387,64.16,0.4254,ok
+v4_scale05,HB3-34,Vision,original,True,42,ok,True,26.224,4.225,1825,1419,64.46,0.437,ok
+v4_scale05,HB3-35,Vision,original,True,42,ok,True,35.495,4.136,1813,1953,62.25,0.4259,ok
+v4_scale05,HB3-36,Vision,original,True,42,ok,True,28.164,4.213,1850,1451,60.54,0.4176,ok
+v4_scale05,HB3-37,Vision,original,True,42,ok,True,27.477,4.16,1798,1571,67.33,0.4676,ok
+v4_scale05,HB3-38,Vision,original,True,42,ok,True,51.806,4.167,1853,2954,61.99,0.4139,ok
+v4_scale05,HB3-39,Vision,original,True,42,ok,True,27.784,4.039,1782,1528,64.31,0.4174,ok
+v4_scale05,HB3-40,Vision,original,True,42,ok,True,28.33,4.072,1782,1552,63.94,0.4567,ok
+v4_scale05,HB3-41,Algorithm,original,False,42,ok,True,115.66,1.109,305,7563,66.02,0.4573,max_call_s 0.345131
+v4_scale05,HB3-42,Algorithm,original,False,42,ok,True,161.422,1.347,382,9763,60.99,0.4003,max_call_s 0.936175
+v4_scale05,HB3-43,Algorithm,original,False,42,ok,True,154.124,1.192,283,9371,61.27,0.3966,max_call_s 0.97088
+v4_scale05,HB3-44,Algorithm,original,False,42,ok,True,156.839,1.29,392,9789,62.93,0.3773,max_call_s 0.272901
+v4_scale05,HB3-45,Algorithm,original,False,42,ok,True,22.622,1.23,265,1485,69.38,0.491,max_call_s 0.118028
+v4_scale05,HB3-46,Algorithm,public_rewrite,False,42,ok,False,133.82,1.099,238,9124,68.74,0.4663,"Traceback (most recent call last):
+  File ""<temp>\judge.py"", line 68, in <module>
+    raise RuntimeError(msg)
+RuntimeError: ('FAIL', 'ValueError', 'mismatch')"
+v4_scale05,HB3-47,Algorithm,public_rewrite,False,42,ok,False,152.228,1.112,256,9578,63.38,0.3809,"Traceback (most recent call last):
+  File ""<temp>\judge.py"", line 68, in <module>
+    raise TimeoutError(""TIME_LIMIT"")
+TimeoutError: TIME_LIMIT"
+v4_scale05,HB3-48,Algorithm,public_rewrite,False,42,ok,False,172.282,1.167,276,9857,57.6,0.3532,"Traceback (most recent call last):
+  File ""<temp>\judge.py"", line 75, in <module>
+    raise TimeoutError(""TIME_LIMIT"")
+TimeoutError: TIME_LIMIT"
+v4_scale05,HB3-49,Algorithm,public_rewrite,False,42,ok,False,140.955,0.999,212,9207,65.78,0.4416,"Traceback (most recent call last):
+  File ""<temp>\judge.py"", line 67, in <module>
+    raise RuntimeError(msg)
+RuntimeError: ('FAIL', 'ValueError', '4626 != 514')"
+v4_scale05,HB3-50,Algorithm,public_rewrite,False,42,ok,True,131.745,1.089,292,8361,63.99,0.4357,max_call_s 0.125842
+v4_scale10,HB3-01,Mechanics,original,False,42,ok,True,23.574,1.628,292,1152,52.45,0.2611,ok
+v4_scale10,HB3-02,Mechanics,original,False,42,ok,True,135.84,1.132,399,8393,62.3,0.3889,ok
+v4_scale10,HB3-03,Mechanics,original,False,42,ok,True,23.493,1.101,310,1591,71.01,0.4834,ok
+v4_scale10,HB3-04,Mechanics,original,False,42,ok,True,88.523,1.09,319,5931,67.82,0.4463,ok
+v4_scale10,HB3-05,Mechanics,original,False,42,ok,True,112.442,1.087,320,7533,67.64,0.4221,ok
+v4_scale10,HB3-06,Mechanics,original,False,42,ok,True,133.151,1.147,329,7325,55.48,0.3403,ok
+v4_scale10,HB3-07,Mechanics,original,False,42,ok,True,59.872,1.041,247,4098,69.64,0.4723,ok
+v4_scale10,HB3-08,Mechanics,original,False,42,ok,True,41.818,1.065,279,2920,71.63,0.4916,ok
+v4_scale10,HB3-09,Mechanics,original,False,42,ok,True,169.629,1.049,259,8208,48.68,0.2377,ok
+v4_scale10,HB3-10,Mechanics,original,False,42,ok,True,58.452,1.081,250,3953,68.89,0.4414,ok
+v4_scale10,HB3-11,Mechanics,original,False,42,ok,True,24.665,1.122,310,1606,68.18,0.4203,ok
+v4_scale10,HB3-12,Mechanics,original,False,42,ok,True,152.681,1.095,314,8262,54.5,0.3252,ok
+v4_scale10,HB3-13,Geotech,original,False,42,ok,True,170.118,2.212,374,8286,49.34,0.2704,ok
+v4_scale10,HB3-14,Geotech,original,False,42,ok,True,21.322,1.08,320,1337,66.0,0.408,ok
+v4_scale10,HB3-15,Geotech,original,False,42,ok,True,6.89,1.04,262,399,68.04,0.471,ok
+v4_scale10,HB3-16,Geotech,original,False,42,ok,True,23.538,1.09,348,1192,53.06,0.3193,ok
+v4_scale10,HB3-17,Geotech,original,False,42,ok,True,31.507,1.045,283,2017,66.18,0.4114,ok
+v4_scale10,HB3-18,Geotech,original,False,42,ok,True,114.758,1.026,275,6183,54.36,0.3197,ok
+v4_scale10,HB3-19,Geotech,original,False,42,ok,True,14.413,1.07,301,793,59.36,0.4144,ok
+v4_scale10,HB3-20,Geotech,original,False,42,ok,True,13.073,1.022,273,805,66.72,0.4156,ok
+v4_scale10,HB3-21,Geotech,original,False,42,ok,True,44.041,1.074,312,3075,71.54,0.4854,ok
+v4_scale10,HB3-22,Geotech,original,False,42,ok,True,15.439,1.098,320,944,65.76,0.4732,ok
+v4_scale10,HB3-23,Math,original,False,42,ok,False,106.055,0.987,229,8227,78.29,0.5667,"field count: got=42854311199207135778000, expected=42616451932606541130358 (exact_int)"
+v4_scale10,HB3-24,Math,original,False,42,ok,True,17.252,1.045,236,1062,65.47,0.4611,ok
+v4_scale10,HB3-25,Math,original,False,42,ok,True,78.83,1.083,265,5654,72.71,0.5287,ok
+v4_scale10,HB3-26,Math,original,False,42,ok,False,19.067,0.995,208,1478,81.73,0.5779,"field E_T: got='63/10', expected='73/10' (exact_fraction)"
+v4_scale10,HB3-27,Math,original,False,42,ok,False,106.344,0.983,217,8214,77.95,0.6091,"field det_mod: got=271445218, expected=671547416 (exact_int)"
+v4_scale10,HB3-28,Math,original,False,42,ok,True,8.874,1.253,261,678,88.83,0.7116,ok
+v4_scale10,HB3-29,Math,original,False,42,ok,True,52.577,1.271,219,3552,69.21,0.5667,ok
+v4_scale10,HB3-30,Math,original,False,42,ok,True,6.88,1.286,235,361,64.37,0.5127,ok
+v4_scale10,HB3-31,Math,original,False,42,ok,True,7.968,1.412,268,435,66.21,0.5846,ok
+v4_scale10,HB3-32,Math,original,False,42,ok,False,19.133,1.455,260,1326,74.95,0.6126,"field count_2: got=108225, expected=108225108 (exact_int)"
+v4_scale10,HB3-33,Vision,original,True,42,ok,True,35.63,4.819,1807,1817,58.94,0.4718,ok
+v4_scale10,HB3-34,Vision,original,True,42,ok,True,29.733,4.702,1825,1383,55.21,0.4056,ok
+v4_scale10,HB3-35,Vision,original,True,42,ok,True,38.427,4.708,1813,2020,59.88,0.4649,ok
+v4_scale10,HB3-36,Vision,original,True,42,ok,True,27.087,4.731,1850,1138,50.86,0.3574,ok
+v4_scale10,HB3-37,Vision,original,True,42,ok,True,41.069,4.541,1798,2169,59.35,0.4258,ok
+v4_scale10,HB3-38,Vision,original,True,42,ok,True,53.377,4.72,1853,2448,50.29,0.3077,ok
+v4_scale10,HB3-39,Vision,original,True,42,ok,False,18.599,4.632,1782,705,50.41,0.327,"field y_depth_m: got='11/6', expected=2.8484848484848486 (float)"
+v4_scale10,HB3-40,Vision,original,True,42,ok,True,28.787,4.498,1782,1391,57.23,0.4469,ok
+v4_scale10,HB3-41,Algorithm,original,False,42,ok,True,158.285,1.762,305,9128,58.31,0.3986,max_call_s 0.445984
+v4_scale10,HB3-42,Algorithm,original,False,42,ok,False,171.29,1.274,382,9827,57.8,0.3381,"Traceback (most recent call last):
+  File ""<temp>\judge.py"", line 113, in <module>
+    raise RuntimeError(msg)
+RuntimeError: ('FAIL', 'IndexError', 'pop from empty list')"
+v4_scale10,HB3-43,Algorithm,original,False,42,ok,True,143.165,1.128,283,9131,64.28,0.3951,max_call_s 1.007283
+v4_scale10,HB3-44,Algorithm,original,False,42,ok,True,156.391,1.262,392,9715,62.62,0.3813,max_call_s 0.290608
+v4_scale10,HB3-45,Algorithm,original,False,42,ok,True,29.128,1.181,265,1808,64.66,0.4232,max_call_s 0.105211
+v4_scale10,HB3-46,Algorithm,public_rewrite,False,42,ok,True,68.964,1.103,238,4602,67.8,0.4514,max_call_s 0.002053
+v4_scale10,HB3-47,Algorithm,public_rewrite,False,42,ok,False,136.4,1.087,256,9198,67.97,0.4062,"Traceback (most recent call last):
+  File ""<temp>\judge.py"", line 71, in <module>
+    raise RuntimeError(msg)
+RuntimeError: ('FAIL', 'IndexError', 'list index out of range')"
+v4_scale10,HB3-48,Algorithm,public_rewrite,False,42,ok,False,86.498,1.188,276,5277,61.85,0.4192,"Traceback (most recent call last):
+  File ""<temp>\judge.py"", line 78, in <module>
+    raise RuntimeError(msg)
+RuntimeError: ('FAIL', 'ValueError', '-46 != 0')"
+v4_scale10,HB3-49,Algorithm,public_rewrite,False,42,ok,False,155.819,1.033,212,9119,58.91,0.3433,"Traceback (most recent call last):
+  File ""<temp>\judge.py"", line 67, in <module>
+    raise RuntimeError(msg)
+RuntimeError: ('FAIL', 'ValueError', '47 != 514')"
+v4_scale10,HB3-50,Algorithm,public_rewrite,False,42,ok,True,101.004,1.136,292,6785,67.93,0.4617,max_call_s 0.13054
