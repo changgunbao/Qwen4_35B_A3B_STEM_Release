@@ -2,6 +2,14 @@
 
 This release packages a local STEM inference proxy and a 0.99 MiB GGUF LoRA for Qwen4-35B-A3B. The tuned RTX 5070 Ti Laptop GPU and Ryzen 9 9955HX3D stack measured **78.19 tok/s** in a local decode benchmark. It scored **50/50** on a separate five-problem local holdout and reduced the text/code pair's wall time by **23.6%**. The **15/15 Hell-Bench v2** result came from a Colab G4 run with Route 7.1.
 
+## Project goal: a local STEM tutor
+
+Build a local solver students can ask in natural language. A good answer does more than give the result: it shows why the method applies, makes the key steps easy to follow, and helps the student solve a similar problem on their own. JSON is optional for tutoring; a correct explanation does not become incorrect because it cannot be parsed.
+
+**项目目标：做一个学生用得上的本地解题器。** 题目用自然语言提，答案像好老师一样讲：为什么这么做、关键步骤怎么推、哪里最容易错。JSON 可以方便机器读，但学生不需要一份完美的 JSON。
+
+See [Solver goals and evaluation](docs/solver-goal.md).
+
 ---
 
 ## Highlights
