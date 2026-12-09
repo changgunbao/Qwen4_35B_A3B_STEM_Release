@@ -1,0 +1,9 @@
+id,arm,status,finish_reason,elapsed_s,ttft_s,prompt_tokens,completion_tokens,prefill_ms,decode_tps,draft_accept_rate,pass
+HB3-02,baseline,ok,length,143.382,2.035,399,8192,2008.4,57.95,0.3766,False
+HB3-02,hybrid,ok,length,158.835,2.021,399,8192,1988.9,52.24,0.3885,False
+HB3-26,baseline,ok,stop,23.739,1.333,208,1725,1207.6,76.94,0.5467,False
+HB3-26,hybrid,ok,length,126.909,1.356,208,8192,1185.3,65.24,0.5464,False
+HB3-47,baseline,ok,length,128.087,1.392,256,8192,1279.6,64.65,0.3721,False
+HB3-47,hybrid,ok,length,147.122,1.547,256,8192,1398.0,56.27,0.3984,False
+HB3-48,baseline,ok,length,146.818,1.474,276,8192,1347.9,56.36,0.331,False
+HB3-48,hybrid,ok,length,170.948,1.694,276,8192,1540.6,48.4,0.4007,False

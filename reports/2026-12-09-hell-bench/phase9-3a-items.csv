@@ -1,0 +1,9 @@
+id,arm,pass,status,tokens,tools,elapsed_s,estimated_tokens,blue_called,blue_first_token,blue_candidate,handoff_reason,breaker_triggered,fallback_used,source,validation,first_qualified_tokens,first_qualified_elapsed_s,first_qualified_utc,first_qualified_event,first_formatted_tokens,first_formatted_utc
+HB3-02,B1,True,completed,32304,5,650.612,0,False,False,False,,False,False,solo,tool_output_match,32304,650.609,2026-12-09T05:49:34.160658+00:00,solo.6,32304,2026-12-09T05:49:34.160658+00:00
+HB3-02,B2,True,completed,20509,2,401.578,0,False,False,False,,False,False,solo,tool_output_match,20509,401.575,2026-12-09T05:56:15.854903+00:00,solo.2,20509,2026-12-09T05:56:15.854903+00:00
+HB3-02,D,False,inconclusive,28095,6,488.957,0,True,True,False,tool_cap,True,False,,none,,,,,,
+HB3-02,E,False,inconclusive,27373,4,467.477,0,True,True,False,evidence_ready,True,False,,none,,,,,4845,2026-12-09T06:05:58.107625+00:00
+HB3-47,B1,False,inconclusive,34816,4,636.303,0,False,False,False,,True,False,,none,,,,,,
+HB3-47,B2,False,inconclusive,34816,3,585.751,0,False,False,False,,True,False,,none,,,,,,
+HB3-47,D,False,inconclusive,34816,7,709.875,0,True,True,False,token_cap,True,False,,none,,,,,,
+HB3-47,E,False,inconclusive,34816,4,568.641,0,True,True,False,token_cap,True,False,,none,,,,,,

@@ -1,0 +1,33 @@
+{
+  "timezone": "Asia/Shanghai (UTC+08:00)",
+  "official": {
+    "phase9-lite": {
+      "rows": 24,
+      "pass": 10,
+      "journals": 24
+    },
+    "phase9-2": {
+      "rows": 8,
+      "pass": 2,
+      "journals": 8
+    },
+    "phase9-3a": {
+      "rows": 8,
+      "pass": 2,
+      "journals": 8
+    }
+  },
+  "other": {
+    "round_events": 448,
+    "speculative_decode_runs": 8,
+    "counterfactual_rows": 4
+  },
+  "source_sha256": {
+    "phase9_lite/items.csv": "b0505237adb2addb25a1af5d8fb69ee02889d77db2c1c69840ad4bbb01864433",
+    "phase9_lite/budget_slices.csv": "366e0f820aecf2a1c8e887c173a318eb362692c3f24b324c1595716005488ed9",
+    "phase9_lite_v2/items.csv": "ca63140f5720cce227ed28ae2d45540b5d52b539195e14e17e8be14dded0b478",
+    "phase9_lite_v2/budget_slices.csv": "db7e597578282901a6339bb9019476e10dab65bfc40246583816d9c8022fcc6a",
+    "phase9_lite_v3a/items.csv": "3b144f6ea7651371690e3b977274168ceac8970c699ab3320abefa2b5c607179",
+    "phase9_lite_v3a/budget_slices.csv": "e2544632679f2527a7b5aeeb775a677d942b7073ae87beb4276230aa8d7ed73c"
+  }
+}

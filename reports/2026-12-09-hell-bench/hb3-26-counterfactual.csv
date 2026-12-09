@@ -1,0 +1,5 @@
+arm,event,first_correct_tokens,first_correct_seconds,conservative_tokens,accepted_actions,correct_actions,at_12000,at_12288,at_24000,at_24576,frozen_score_sha256
+B1,solo.6,18591,297.143,0,6,6,False,False,True,True,ca63140f5720cce227ed28ae2d45540b5d52b539195e14e17e8be14dded0b478
+B2,solo.10,17122,325.29,0,3,3,False,False,True,True,ca63140f5720cce227ed28ae2d45540b5d52b539195e14e17e8be14dded0b478
+D,red.2,3745,68.012,0,1,1,True,True,True,True,ca63140f5720cce227ed28ae2d45540b5d52b539195e14e17e8be14dded0b478
+E,blue.11,15675,313.924,0,3,3,False,False,True,True,ca63140f5720cce227ed28ae2d45540b5d52b539195e14e17e8be14dded0b478

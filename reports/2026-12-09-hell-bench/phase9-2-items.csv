@@ -1,0 +1,9 @@
+id,arm,pass,status,tokens,tools,elapsed_s,estimated_tokens,blue_called,blue_first_token,blue_candidate,handoff_reason,breaker_triggered,fallback_used,source,validation
+HB3-48,B1,True,completed,24362,2,445.198,0,False,False,False,,False,True,solo,public_sample_pass
+HB3-48,B2,False,inconclusive,36864,4,692.856,0,False,False,False,,True,False,,none
+HB3-48,D,False,completed,30889,6,613.933,0,True,True,False,tool_cap,True,False,red,public_sample_pass
+HB3-48,E,True,completed,22185,6,443.842,0,True,True,True,tool_cap,False,True,blue,public_sample_pass
+HB3-26,B1,False,inconclusive,24647,6,398.528,0,False,False,False,,False,False,,none
+HB3-26,B2,False,inconclusive,19796,6,373.372,0,False,False,False,,False,False,,none
+HB3-26,D,False,inconclusive,28912,8,453.604,0,True,True,False,tool_cap,True,False,,none
+HB3-26,E,False,inconclusive,17996,9,352.795,0,True,True,False,tool_cap,False,False,,none
