@@ -1,0 +1,3 @@
+run_id,track,qid,arm,seed,reasoning_effort,lora_scale,ctx_size,status,completion_tokens,tool_calls,wall_s,guard_strike,compactions,natural_stop,first_visible_answer_s,ttft_s,end_decode_tps,last_tool_error,guard_diagnostic,first_guard_event
+A1-Escalate-HB3-45-C11-high,A1-Escalate,HB3-45,C11-high,42,high,0.5,20480,PASS,5914,6,113.63780889999907,0,0,True,105.15825209999821,2.7549594000010984,58.34784035176933,False,False,
+A1-Escalate-HB3-49-C11-high,A1-Escalate,HB3-49,C11-high,42,high,0.5,20480,PASS,8555,3,141.10448700000052,0,0,True,132.35204189999786,1.4574734999987413,67.02693716301918,False,False,

@@ -1,0 +1,12 @@
+{
+  "run_id": "B2-X02-20K",
+  "qid": "X02",
+  "ctx": 20480,
+  "finish": "length",
+  "handin": "context_or_tokens",
+  "elapsed_s": 361.8876772000003,
+  "numeric_review_status": "PARTIAL_OR_BUDGET",
+  "visible_chars": 1436,
+  "prompt_tokens": 14332,
+  "completion_tokens": 16035
+}

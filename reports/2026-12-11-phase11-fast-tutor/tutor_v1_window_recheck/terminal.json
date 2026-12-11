@@ -1,0 +1,10 @@
+{
+  "status": "COMPLETE",
+  "freeze_ok": true,
+  "server_exited": true,
+  "gpu": {
+    "temperature_c": 57,
+    "memory_mib": 2,
+    "utilization_pct": 0
+  }
+}

@@ -1,0 +1,207 @@
+{
+  "stage4_gate_met": false,
+  "stage4_started": false,
+  "main": {
+    "C00-low": {
+      "n": 16,
+      "passed": 11,
+      "natural": 15,
+      "total_s": 542.259,
+      "total_tokens": 28422,
+      "median_first_visible": 18.934557100001257,
+      "p90_first_visible": 41.75993339999695,
+      "first_visible_n": 15
+    },
+    "C11-low": {
+      "n": 16,
+      "passed": 11,
+      "natural": 14,
+      "total_s": 992.355,
+      "total_tokens": 51325,
+      "median_first_visible": 28.92408179999984,
+      "p90_first_visible": 131.94649089999803,
+      "first_visible_n": 15
+    }
+  },
+  "E_C00": {
+    "n": 12,
+    "passed": 8,
+    "natural": 11,
+    "total_s": 455.696,
+    "total_tokens": 23913,
+    "median_first_visible": 20.388243699999293,
+    "p90_first_visible": 29.055640700000367,
+    "first_visible_n": 11
+  },
+  "E_C11": {
+    "n": 12,
+    "passed": 8,
+    "natural": 10,
+    "total_s": 875.663,
+    "total_tokens": 46011,
+    "median_first_visible": 28.92408179999984,
+    "p90_first_visible": 131.94649089999803,
+    "first_visible_n": 11
+  },
+  "E_wins": 2,
+  "E_losses": 2,
+  "E_ties": 8,
+  "E_tfast_low": {
+    "n": 12,
+    "passed": 5,
+    "natural": 8,
+    "total_s": 426.143,
+    "total_tokens": 23592,
+    "median_first_visible": 12.784846799999286,
+    "p90_first_visible": 21.463812800000596,
+    "first_visible_n": 8
+  },
+  "eligible_escalation": [
+    "HB3-45",
+    "HB3-49"
+  ],
+  "rescue": {
+    "n": 2,
+    "passed": 2,
+    "natural": 2,
+    "total_s": 254.742,
+    "total_tokens": 14469,
+    "median_first_visible": 118.75514699999803,
+    "p90_first_visible": 132.35204189999786,
+    "first_visible_n": 2
+  },
+  "E_wall_s_saving": -0.9215946595976263,
+  "E_token_saving": -0.9240998619997491,
+  "gpu_after": {
+    "temperature_c": 55,
+    "memory_mib": 2,
+    "utilization_pct": 0
+  },
+  "pedagogy_flags": {
+    "A1-Main-HB3-45-C11-low": {
+      "step_markers": false,
+      "conclusion_markers": false,
+      "showable": false
+    },
+    "A1-Main-HB3-34-C11-low": {
+      "step_markers": false,
+      "conclusion_markers": false,
+      "showable": true
+    },
+    "A1-Main-HB3-46-C11-low": {
+      "step_markers": false,
+      "conclusion_markers": false,
+      "showable": true
+    },
+    "A1-Main-HB3-11-C11-low": {
+      "step_markers": false,
+      "conclusion_markers": false,
+      "showable": true
+    },
+    "A1-Main-HB3-07-C11-low": {
+      "step_markers": false,
+      "conclusion_markers": false,
+      "showable": true
+    },
+    "A1-Main-HB3-29-C11-low": {
+      "step_markers": false,
+      "conclusion_markers": false,
+      "showable": true
+    },
+    "A1-Main-HB3-39-C11-low": {
+      "step_markers": false,
+      "conclusion_markers": false,
+      "showable": true
+    },
+    "A1-Main-HB3-12-C11-low": {
+      "step_markers": false,
+      "conclusion_markers": false,
+      "showable": true
+    },
+    "A1-Main-HB3-30-C11-low": {
+      "step_markers": false,
+      "conclusion_markers": false,
+      "showable": true
+    },
+    "A1-Main-HB3-19-C11-low": {
+      "step_markers": false,
+      "conclusion_markers": false,
+      "showable": true
+    },
+    "A1-Main-HB3-18-C11-low": {
+      "step_markers": false,
+      "conclusion_markers": false,
+      "showable": true
+    },
+    "A1-Main-HB3-49-C11-low": {
+      "step_markers": false,
+      "conclusion_markers": false,
+      "showable": false
+    },
+    "A1-Tutor-HB3-45-T-Fast-low-direct": {
+      "step_markers": true,
+      "conclusion_markers": false,
+      "showable": true
+    },
+    "A1-Tutor-HB3-34-T-Fast-low-direct": {
+      "step_markers": false,
+      "conclusion_markers": false,
+      "showable": true
+    },
+    "A1-Tutor-HB3-46-T-Fast-low-direct": {
+      "step_markers": false,
+      "conclusion_markers": false,
+      "showable": false
+    },
+    "A1-Tutor-HB3-11-T-Fast-low-direct": {
+      "step_markers": false,
+      "conclusion_markers": false,
+      "showable": true
+    },
+    "A1-Tutor-HB3-07-T-Fast-low-direct": {
+      "step_markers": false,
+      "conclusion_markers": false,
+      "showable": false
+    },
+    "A1-Tutor-HB3-29-T-Fast-low-direct": {
+      "step_markers": true,
+      "conclusion_markers": false,
+      "showable": true
+    },
+    "A1-Tutor-HB3-39-T-Fast-low-direct": {
+      "step_markers": false,
+      "conclusion_markers": false,
+      "showable": true
+    },
+    "A1-Tutor-HB3-12-T-Fast-low-direct": {
+      "step_markers": false,
+      "conclusion_markers": false,
+      "showable": true
+    },
+    "A1-Tutor-HB3-30-T-Fast-low-direct": {
+      "step_markers": true,
+      "conclusion_markers": false,
+      "showable": true
+    },
+    "A1-Tutor-HB3-19-T-Fast-low-direct": {
+      "step_markers": true,
+      "conclusion_markers": false,
+      "showable": true
+    },
+    "A1-Tutor-HB3-18-T-Fast-low-direct": {
+      "step_markers": false,
+      "conclusion_markers": false,
+      "showable": false
+    },
+    "A1-Tutor-HB3-49-T-Fast-low-direct": {
+      "step_markers": false,
+      "conclusion_markers": false,
+      "showable": false
+    }
+  },
+  "limitations": [
+    "Step/conclusion markers are heuristics, not grounded numeric provenance.",
+    "No first-visible measurement for results without student content.",
+    "Stage 4 not authorized."
+  ]
+}

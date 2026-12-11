@@ -1,0 +1,13 @@
+run_id,track,qid,arm,seed,reasoning_effort,lora_scale,ctx_size,status,completion_tokens,tool_calls,wall_s,guard_strike,compactions,natural_stop,first_visible_answer_s,ttft_s,end_decode_tps,last_tool_error,guard_diagnostic,first_guard_event
+A1-Tutor-HB3-45-T-Fast-low-direct,A1-Tutor,HB3-45,T-Fast-low-direct,42,low,0.5,20480,WRONG,1375,0,24.806468899998436,0,0,True,11.199256800002331,1.9834602000009909,60.44342776702446,False,False,
+A1-Tutor-HB3-34-T-Fast-low-direct,A1-Tutor,HB3-34,T-Fast-low-direct,42,low,0.5,20480,PASS,614,0,16.313674299999548,0,0,True,14.140594899999996,4.69274509999741,53.137141414229845,False,False,
+A1-Tutor-HB3-46-T-Fast-low-direct,A1-Tutor,HB3-46,T-Fast-low-direct,42,low,0.5,20480,BUDGET_STOP,2028,1,37.280568199999834,0,0,False,,1.6703290000004927,60.628674290206604,False,False,
+A1-Tutor-HB3-11-T-Fast-low-direct,A1-Tutor,HB3-11,T-Fast-low-direct,42,low,0.5,20480,PASS,1190,1,21.01482930000202,0,0,True,19.88559339999847,1.1107778000005055,62.28663155378959,False,False,
+A1-Tutor-HB3-07-T-Fast-low-direct,A1-Tutor,HB3-07,T-Fast-low-direct,42,low,0.5,20480,BUDGET_STOP,1654,1,28.0052947999975,0,0,False,,1.0544101000014052,67.34131594376419,False,False,
+A1-Tutor-HB3-29-T-Fast-low-direct,A1-Tutor,HB3-29,T-Fast-low-direct,42,low,0.5,20480,PASS,1146,1,20.39557060000152,0,0,True,12.709559899998567,0.996311799997784,70.3974516670726,False,False,
+A1-Tutor-HB3-39-T-Fast-low-direct,A1-Tutor,HB3-39,T-Fast-low-direct,42,low,0.5,20480,WRONG,512,1,13.340177800000674,0,0,True,12.860133700000006,4.01477629999863,61.00873159436039,False,False,
+A1-Tutor-HB3-12-T-Fast-low-direct,A1-Tutor,HB3-12,T-Fast-low-direct,42,low,0.5,20480,WRONG,1343,1,22.93769379999867,0,0,True,21.463812800000596,1.1319299999995565,60.911044635284895,False,False,
+A1-Tutor-HB3-30-T-Fast-low-direct,A1-Tutor,HB3-30,T-Fast-low-direct,42,low,0.5,20480,PASS,633,1,12.464934399999038,0,0,True,8.849679499999183,1.0398903999994218,64.00654547396246,False,False,
+A1-Tutor-HB3-19-T-Fast-low-direct,A1-Tutor,HB3-19,T-Fast-low-direct,42,low,0.5,20480,PASS,963,1,16.876742500000546,0,0,True,10.062574299998232,1.1653105999976106,68.23208006526868,False,False,
+A1-Tutor-HB3-18-T-Fast-low-direct,A1-Tutor,HB3-18,T-Fast-low-direct,42,low,0.5,20480,BUDGET_STOP,2395,1,38.74916889999804,0,0,False,,1.0919149000001198,67.38522259600867,False,False,
+A1-Tutor-HB3-49-T-Fast-low-direct,A1-Tutor,HB3-49,T-Fast-low-direct,42,low,0.5,20480,BUDGET_STOP,9739,1,173.95833689999927,0,0,False,,1.28638740000315,61.56327357378332,True,False,

@@ -1,0 +1,38 @@
+{
+  "ok": true,
+  "pytest_passed": 75,
+  "production_port": 8091,
+  "results": [
+    {
+      "route": "text",
+      "finish_reason": "stop",
+      "scale": 0.5,
+      "chars": 8,
+      "correct": true,
+      "think_tags": 0,
+      "first_visible_answer_s": 2.634203699999489,
+      "ttft_s": 2.4028608000007807
+    },
+    {
+      "route": "vision",
+      "finish_reason": "stop",
+      "scale": 0.0,
+      "chars": 34,
+      "correct": true,
+      "think_tags": 0,
+      "first_visible_answer_s": 5.140617299999576,
+      "ttft_s": 4.353407199996582
+    }
+  ],
+  "historic_logs_sha256_match": 39,
+  "historic_release_reports_sha256_match": 4,
+  "frozen_assets_unchanged": true,
+  "llama_server_exited": true,
+  "gpu": {
+    "temperature_c": 49,
+    "memory_mib": 2,
+    "utilization_pct": 0
+  },
+  "stage4_started": false,
+  "additional_x02_runs": false
+}

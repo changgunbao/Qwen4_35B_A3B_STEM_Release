@@ -1,0 +1,7 @@
+qid,track,ocr_ms,similarity,numeric_sequence_exact,source_chars,ocr_chars,exact,decision
+HB3-17,Geotech,1100.62,0.990724,True,270,269,False,RETAIN_IMAGE
+HB3-06,Mechanics,889.52,0.989071,True,366,366,False,RETAIN_IMAGE
+HB3-05,Mechanics,1006.64,0.960128,True,315,312,False,RETAIN_IMAGE
+HB3-11,Mechanics,802.57,0.969206,False,310,307,False,RETAIN_IMAGE
+HB3-29,Math,1254.28,0.949438,False,179,177,False,RETAIN_IMAGE
+HB3-27,Math,970.23,0.988166,False,170,168,False,RETAIN_IMAGE

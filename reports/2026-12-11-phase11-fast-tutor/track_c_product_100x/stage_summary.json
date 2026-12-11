@@ -1,0 +1,18 @@
+{
+  "c1": "C1_SKIPPED_NO_LOCAL_OCR",
+  "trials": 10,
+  "routed": 10,
+  "correct": 6,
+  "cold_passed": 0,
+  "cold_unscored": 10,
+  "med_cold_s": 29.863777000000482,
+  "med_direct_s": 5.202830399999584,
+  "med_polish_s": 15.848436799999035,
+  "gpu_after": {
+    "temperature_c": 56,
+    "memory_mib": 2,
+    "utilization_pct": 0
+  },
+  "diagnostic": "Speedup is paired only among successfully extracted synthetic variants.",
+  "paired_direct_speedup": 6.722836246267429
+}

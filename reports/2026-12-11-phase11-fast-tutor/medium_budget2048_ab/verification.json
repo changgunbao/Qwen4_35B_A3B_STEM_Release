@@ -1,0 +1,16 @@
+{
+  "status": "complete",
+  "completed": 5,
+  "historic_fingerprints_unchanged": 39,
+  "gpu_before": {
+    "temperature_c": 42,
+    "memory_mib": 2,
+    "utilization_pct": 0
+  },
+  "gpu_after": {
+    "temperature_c": 55,
+    "memory_mib": 2,
+    "utilization_pct": 0
+  },
+  "llama_server_exited": true
+}

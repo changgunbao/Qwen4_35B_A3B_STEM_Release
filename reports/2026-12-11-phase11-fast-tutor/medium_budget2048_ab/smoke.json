@@ -1,0 +1,41 @@
+{
+  "checks": [
+    {
+      "ttft_s": 1.306953399995109,
+      "first_visible_answer_s": 22.88013270000374,
+      "think_chars": 2738,
+      "orphan_closes": 0,
+      "visible_chars": 5,
+      "finish_reason": "stop",
+      "prompt_tokens": 109,
+      "completion_tokens": 1446,
+      "reasoning_tokens": null,
+      "decode_s": 21.594229,
+      "decode_tps": 66.91602649948743,
+      "budget_message_seen": false,
+      "reasoning_limit_hit": null,
+      "raw_content_tag_chunks": 0,
+      "student_clean": true,
+      "ok": true
+    },
+    {
+      "ttft_s": 1.2470969000059995,
+      "first_visible_answer_s": 22.6256399000049,
+      "think_chars": 2738,
+      "orphan_closes": 0,
+      "visible_chars": 5,
+      "finish_reason": "stop",
+      "prompt_tokens": 109,
+      "completion_tokens": 1446,
+      "reasoning_tokens": null,
+      "decode_s": 21.407705,
+      "decode_tps": 67.49906166961848,
+      "budget_message_seen": false,
+      "reasoning_limit_hit": null,
+      "raw_content_tag_chunks": 0,
+      "student_clean": true,
+      "ok": true
+    }
+  ],
+  "using_budget_message": false
+}

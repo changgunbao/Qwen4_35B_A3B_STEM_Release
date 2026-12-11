@@ -1,0 +1,11 @@
+{
+  "original_status": "INFRA_ERROR",
+  "adjudicated_status": "BUDGET_STOP",
+  "wall_s": 900.039,
+  "natural_stop": false,
+  "full_logged_generated_tokens": 28483,
+  "tool_count": 10,
+  "backend_cancelled_at_wall": true,
+  "invalid_automatic_retry": "operator_cancelled",
+  "manual_same_config_rerun": "authorized"
+}

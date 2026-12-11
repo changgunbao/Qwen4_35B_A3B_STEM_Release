@@ -1,0 +1,41 @@
+[
+  {
+    "qid": "HB3-02",
+    "status": "WRONG",
+    "natural_stop": true,
+    "unforced": true,
+    "finish_reason": "stop",
+    "handin": null,
+    "wall_s": 73.383,
+    "first_visible_answer_s": 69.10055780000403,
+    "tokens": 4276,
+    "python_calls": 2,
+    "budget_hit_rounds": [],
+    "unknown_budget_rounds": [
+      1,
+      2,
+      3
+    ],
+    "suspect_tags_or_nudge": false
+  },
+  {
+    "qid": "HB3-45",
+    "status": "PASS",
+    "natural_stop": true,
+    "unforced": true,
+    "finish_reason": "stop",
+    "handin": null,
+    "wall_s": 31.427,
+    "first_visible_answer_s": 24.44223339999735,
+    "tokens": 1496,
+    "python_calls": 3,
+    "budget_hit_rounds": [],
+    "unknown_budget_rounds": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "suspect_tags_or_nudge": false
+  }
+]

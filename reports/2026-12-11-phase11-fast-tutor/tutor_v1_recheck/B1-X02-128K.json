@@ -1,0 +1,12 @@
+{
+  "run_id": "B1-X02-128K",
+  "qid": "X02",
+  "ctx": 131072,
+  "finish": "length",
+  "handin": "wall",
+  "elapsed_s": 910.9775526999983,
+  "numeric_review_status": "PARTIAL_OR_BUDGET",
+  "visible_chars": 34,
+  "prompt_tokens": 156361,
+  "completion_tokens": 38688
+}

@@ -1,0 +1,9 @@
+{
+  "freeze_ok": true,
+  "server_exited": true,
+  "gpu_after": {
+    "temperature_c": 54,
+    "memory_mib": 2,
+    "utilization_pct": 0
+  }
+}

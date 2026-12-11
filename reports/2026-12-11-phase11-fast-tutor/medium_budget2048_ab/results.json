@@ -1,0 +1,102 @@
+[
+  {
+    "qid": "M1",
+    "status": "MANUAL_REVIEW",
+    "natural_stop": true,
+    "unforced": true,
+    "finish_reason": "stop",
+    "handin": null,
+    "wall_s": 20.999,
+    "first_visible_answer_s": 13.847367099995608,
+    "tokens": 701,
+    "python_calls": 1,
+    "budget_hit_rounds": [],
+    "unknown_budget_rounds": [
+      1,
+      2
+    ],
+    "suspect_tags_or_nudge": false
+  },
+  {
+    "qid": "M2",
+    "status": "MANUAL_REVIEW",
+    "natural_stop": true,
+    "unforced": true,
+    "finish_reason": "stop",
+    "handin": null,
+    "wall_s": 39.924,
+    "first_visible_answer_s": 30.524848900000507,
+    "tokens": 2158,
+    "python_calls": 1,
+    "budget_hit_rounds": [],
+    "unknown_budget_rounds": [
+      1,
+      2
+    ],
+    "suspect_tags_or_nudge": false
+  },
+  {
+    "qid": "Z1",
+    "status": "MANUAL_REVIEW",
+    "natural_stop": true,
+    "unforced": true,
+    "finish_reason": "stop",
+    "handin": null,
+    "wall_s": 58.385,
+    "first_visible_answer_s": 43.48593859999528,
+    "tokens": 3061,
+    "python_calls": 2,
+    "budget_hit_rounds": [],
+    "unknown_budget_rounds": [
+      1,
+      2,
+      3
+    ],
+    "suspect_tags_or_nudge": false
+  },
+  {
+    "qid": "HB3-02",
+    "status": "WRONG",
+    "natural_stop": true,
+    "unforced": true,
+    "finish_reason": "stop",
+    "handin": null,
+    "wall_s": 166.457,
+    "first_visible_answer_s": 162.90442790000088,
+    "tokens": 8421,
+    "python_calls": 7,
+    "budget_hit_rounds": [],
+    "unknown_budget_rounds": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "suspect_tags_or_nudge": false
+  },
+  {
+    "qid": "HB3-45",
+    "status": "PASS",
+    "natural_stop": true,
+    "unforced": true,
+    "finish_reason": "stop",
+    "handin": null,
+    "wall_s": 80.481,
+    "first_visible_answer_s": 72.63323439999658,
+    "tokens": 4388,
+    "python_calls": 4,
+    "budget_hit_rounds": [],
+    "unknown_budget_rounds": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "suspect_tags_or_nudge": false
+  }
+]

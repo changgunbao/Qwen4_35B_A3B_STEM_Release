@@ -1,0 +1,21 @@
+{
+  "v4": {
+    "turns": 32,
+    "gpu_before": "2, 0",
+    "gpu_after": "2, 0",
+    "temp_exited": true
+  },
+  "exit_code": 0,
+  "historic_fingerprints": 39,
+  "historical_hashes_unchanged": true,
+  "archive_hashes": {
+    "three_tier_archive": "4ec2cbba1b5598241133ab552801c6f689e3202600349d25298740c878fa868f",
+    "three_tier_data": "26fd30ecfcb3e94c845e2666eccbfe9467914dfad54165110d8dd8d8a5d55904",
+    "three_tier_design": "7d8b0cd2a060f8924016b7130382680aa4dd90150dab8b8e9b86c3e7cf3144ba",
+    "original_cn_stimulus": "c19e8039fec89891ea9551bdc92535e324a75e0461fb4a4425d5a604ad88f3ff",
+    "original_po_stimulus": "70fa60913e35926dad2e74d68c1f08b748226289245ad61fc5749d8b06d50d3a",
+    "low_data": "7a3011f1a3c80b4354c602480b40cfdb6c8896a30956407d7aa921b5c089f1c8",
+    "low_design": "ad5f2389154b09a6443b634edbdf5b3aee3cfefb4cfb7272790060557885be00"
+  },
+  "four_tier_baseline_archive_observed": "77355969ab001e33b2e0349b5fc1a25919f8fc8186048a1021d6b2744ccc4c66"
+}

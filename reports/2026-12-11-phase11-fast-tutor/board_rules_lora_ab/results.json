@@ -1,0 +1,80 @@
+[
+  {
+    "id": "M1",
+    "lora": 0,
+    "finish": "stop",
+    "wall_s": 15.548,
+    "tokens": 623,
+    "tools": 1,
+    "handin": null,
+    "ttft_s": 3.259599099998013,
+    "think_tags": false,
+    "core_correct": true,
+    "board_review": "核心式正确且保留 g；集中力类比中把作用点写成悬挂端，实际应为自由端。"
+  },
+  {
+    "id": "M1",
+    "lora": 0.5,
+    "finish": "stop",
+    "wall_s": 15.673,
+    "tokens": 660,
+    "tools": 1,
+    "handin": null,
+    "ttft_s": 1.8408248999985517,
+    "think_tags": false,
+    "core_correct": true,
+    "board_review": "核心式和 g 正确，未写错集中力类比、未展示假代码。"
+  },
+  {
+    "id": "M2",
+    "lora": 0.5,
+    "finish": "stop",
+    "wall_s": 32.706,
+    "tokens": 1747,
+    "tools": 1,
+    "handin": null,
+    "ttft_s": 3.7965966000047047,
+    "think_tags": false,
+    "core_correct": true,
+    "board_review": "读图及惯性矩、截面系数正确，未重复原始答卷的空缺宽度错算。"
+  },
+  {
+    "id": "M2",
+    "lora": 0,
+    "finish": "stop",
+    "wall_s": 26.479,
+    "tokens": 1602,
+    "tools": 1,
+    "handin": null,
+    "ttft_s": 3.691294799995376,
+    "think_tags": false,
+    "core_correct": true,
+    "board_review": "读图及惯性矩、截面系数正确，未重复原始答卷的空缺宽度错算。"
+  },
+  {
+    "id": "Z1",
+    "lora": 0,
+    "finish": "stop",
+    "wall_s": 53.693,
+    "tokens": 2823,
+    "tools": 1,
+    "handin": null,
+    "ttft_s": 0.8251941000053193,
+    "think_tags": false,
+    "core_correct": true,
+    "board_review": "核心流量和压差正确，完整经验式漏浮子投影面积、量纲不对；同压差与同位置表述混淆。"
+  },
+  {
+    "id": "Z1",
+    "lora": 0.5,
+    "finish": "stop",
+    "wall_s": 43.397,
+    "tokens": 2037,
+    "tools": 1,
+    "handin": null,
+    "ttft_s": 2.0553278000006685,
+    "think_tags": false,
+    "core_correct": true,
+    "board_review": "核心流量和压差正确，用受力平衡及密度正比关系，未复现 8314 笔误。"
+  }
+]

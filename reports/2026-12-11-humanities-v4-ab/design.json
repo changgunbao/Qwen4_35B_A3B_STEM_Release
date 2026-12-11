@@ -1,0 +1,201 @@
+{
+  "plan": [
+    [
+      "off",
+      "cn",
+      0
+    ],
+    [
+      "low",
+      "cn",
+      0
+    ],
+    [
+      "high",
+      "cn",
+      0
+    ],
+    [
+      "max",
+      "cn",
+      0
+    ],
+    [
+      "max",
+      "po",
+      0
+    ],
+    [
+      "high",
+      "po",
+      0
+    ],
+    [
+      "low",
+      "po",
+      0
+    ],
+    [
+      "off",
+      "po",
+      0
+    ],
+    [
+      "off",
+      "cn",
+      1
+    ],
+    [
+      "low",
+      "cn",
+      1
+    ],
+    [
+      "high",
+      "cn",
+      1
+    ],
+    [
+      "max",
+      "cn",
+      1
+    ],
+    [
+      "max",
+      "po",
+      1
+    ],
+    [
+      "high",
+      "po",
+      1
+    ],
+    [
+      "low",
+      "po",
+      1
+    ],
+    [
+      "off",
+      "po",
+      1
+    ],
+    [
+      "off",
+      "cn",
+      2
+    ],
+    [
+      "low",
+      "cn",
+      2
+    ],
+    [
+      "high",
+      "cn",
+      2
+    ],
+    [
+      "max",
+      "cn",
+      2
+    ],
+    [
+      "max",
+      "po",
+      2
+    ],
+    [
+      "high",
+      "po",
+      2
+    ],
+    [
+      "low",
+      "po",
+      2
+    ],
+    [
+      "off",
+      "po",
+      2
+    ],
+    [
+      "off",
+      "cn",
+      3
+    ],
+    [
+      "low",
+      "cn",
+      3
+    ],
+    [
+      "high",
+      "cn",
+      3
+    ],
+    [
+      "max",
+      "cn",
+      3
+    ],
+    [
+      "max",
+      "po",
+      3
+    ],
+    [
+      "high",
+      "po",
+      3
+    ],
+    [
+      "low",
+      "po",
+      3
+    ],
+    [
+      "off",
+      "po",
+      3
+    ]
+  ],
+  "variants": {
+    "off": {
+      "wire": {
+        "reasoning_effort": "off",
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        }
+      },
+      "sha256": "5ca2b5de6948c5852a11e26d72a30cc2938acff87e2b7506604f68a644e20fa1",
+      "prefilled_closed": false
+    },
+    "low": {
+      "wire": {
+        "reasoning_effort": "low"
+      },
+      "sha256": "e805878390e0e2a90e088b45278b91248773cc4954f4779c9a07d06c179c3907",
+      "prefilled_closed": false
+    },
+    "high": {
+      "wire": {
+        "reasoning_effort": "high"
+      },
+      "sha256": "202a87c6966c100c8fb486f650c03c51edb27f7fbfd3ae198de21e1389132a7f",
+      "prefilled_closed": false
+    },
+    "max": {
+      "wire": {
+        "reasoning_effort": "xhigh"
+      },
+      "sha256": "1f66fcd45205ff3e8889d2e9656a9007a65359bfb376b782554a8133b3dba0a2",
+      "prefilled_closed": false
+    }
+  },
+  "max_output_tokens": 8192,
+  "request_deadline_s": 185,
+  "lora": 0.5,
+  "seed": 42
+}
